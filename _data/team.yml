@@ -51,6 +51,19 @@
     - lm-harness
     - research-output
 
+- name: Anka Reuel
+  lastname: Reuel
+  role: Steering Committee
+  subheading: PhD Candidate at Stanford University
+  link: https://ankareuel.com
+  photo: assets/img/team/anka-reuel.webp
+  affiliations:
+    - steering
+    - founding-chair
+  projects:
+    - bench-sat
+    - eval-cards
+
 ## CHAIRS
 - name: Mubashara Akhtar
   lastname: Akhtar
@@ -203,19 +216,6 @@
     - former-chair
   projects:
     - eval-sci
-
-- name: Anka Reuel
-  lastname: Reuel
-  role: Research Chair
-  subheading: PhD Candidate at Stanford University
-  link: https://ankareuel.com
-  photo: assets/img/team/anka-reuel.webp
-  affiliations:
-    - chair
-    - founding-chair
-  projects:
-    - bench-sat
-    - eval-cards
 
 - name: Prajna Soni
   lastname: Soni
