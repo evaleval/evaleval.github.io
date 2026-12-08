@@ -930,12 +930,18 @@
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="w-full h-[600px] bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-                    <iframe
-                      src="https://huggingface.co/datasets/evaleval/EEE_datastore/embed/viewer/global-mmlu-lite/train"
-                      frameborder="0"
-                      width="100%"
-                      height="100%"
-                    ></iframe>
+                    <object
+                      data="https://huggingface.co/datasets/evaleval/EEE_datastore/embed/viewer/global-mmlu-lite/sample"
+                      type="text/html"
+                      aria-label="Global MMLU Lite dataset viewer"
+                      class="block w-full h-full"
+                    >
+                        <div class="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+                            <p>The Global MMLU Lite dataset viewer couldn’t load on this page.</p>
+                            <a href="https://huggingface.co/datasets/evaleval/EEE_datastore/viewer/global-mmlu-lite/sample"
+                               class="font-medium underline">Open the dataset viewer on Hugging Face</a>
+                        </div>
+                    </object>
                 </div>
             </div>
         </section>

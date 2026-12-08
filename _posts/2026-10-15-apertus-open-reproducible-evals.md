@@ -73,21 +73,21 @@ description: "Apertus 1.5 is the first model release to submit all of its evalua
 
 Congratulations to the Swiss AI Initiative on [Apertus 1.5](https://huggingface.co/collections/swiss-ai/apertus-v15)! It is one of the most open model releases to date, with weights and training data both public. Their [release notes](https://huggingface.co/blog/swiss-ai/apertus-v15-release-notes) and [technical report](https://arxiv.org/abs/2610.15542) document the work in full.
 
-Apertus is the first model developer to submit all of its evaluation results to [Evaluation Cards](https://evalcards.evalevalai.com) and [Hugging Face Community Evals](https://huggingface.co/blog/eee-community-evals), with enough detail for anyone to reproduce them. We have been waiting for a model developer to do this, so we're really happy to see it happen.
+Apertus is the first model developer to submit all of its evaluation results to [Evaluation Cards](https://eval.cards) and [Hugging Face Community Evals](https://huggingface.co/blog/eee-community-evals), with enough detail for anyone to reproduce them. We have been waiting for a model developer to do this, so we're really happy to see it happen.
 
 ## What we did together
 
 Apertus reported every evaluation for both final models in the [Every Eval Ever (EEE)]({{ site.baseurl }}/projects/every-eval-ever/) schema: 48 benchmarks for [Apertus 1.5 8B](https://huggingface.co/swiss-ai/Apertus-v1.5-8B) and 47 for [Apertus 1.5 70B](https://huggingface.co/swiss-ai/Apertus-v1.5-70B). Each record says who ran the evaluation and how, down to the generation settings. Because the text evals ran on their [public fork of lm-evaluation-harness](https://github.com/swiss-ai/lm-evaluation-harness), which EEE already has a converter for, you can rerun them yourself and see if you get the same numbers.
 
-Those records now feed the Evaluation Cards for the [8B](https://evaleval-general-eval-card.hf.space/embed/model/reported-metrics/swiss-ai/Apertus-v1.5-8B) and [70B](https://evaleval-general-eval-card.hf.space/embed/model/reported-metrics/swiss-ai/Apertus-v1.5-70B) models, where each benchmark gets its own plot comparing Apertus with every other model reported on it. Here are two, for multilingual knowledge and instruction following, since those are the two areas the Apertus team singles out in their release notes.
+Those records now feed the Evaluation Cards for the [8B](https://eval.cards/embed/model/reported-metrics/swiss-ai/Apertus-v1.5-8B) and [70B](https://eval.cards/embed/model/reported-metrics/swiss-ai/Apertus-v1.5-70B) models, where each benchmark gets its own plot comparing Apertus with every other model reported on it. Here are two, for multilingual knowledge and instruction following, since those are the two areas the Apertus team singles out in their release notes.
 
 <figure class="evaluation-figure evaluation-figure--global-mmlu">
-  <iframe src="https://evaleval-general-eval-card.hf.space/embed/eval/histogram/swissai-apertus-evals/global-mmlu?model=swiss-ai%2FApertus-v1.5-8B" loading="lazy" scrolling="no" title="Global MMLU results for Apertus 1.5 8B on Evaluation Cards"></iframe>
+  <iframe src="https://eval.cards/embed/eval/histogram/swissai-apertus-evals/global-mmlu?model=swiss-ai%2FApertus-v1.5-8B" loading="lazy" scrolling="no" title="Global MMLU results for Apertus 1.5 8B on Evaluation Cards"></iframe>
   <figcaption>Global MMLU: Apertus 1.5 8B alongside other models reported on Evaluation Cards.</figcaption>
 </figure>
 
 <figure class="evaluation-figure evaluation-figure--ifeval">
-  <iframe src="https://evaleval-general-eval-card.hf.space/embed/eval/histogram/swissai-apertus-evals/ifeval?model=swiss-ai%2FApertus-v1.5-8B" loading="lazy" scrolling="no" title="IFEval results for Apertus 1.5 8B on Evaluation Cards"></iframe>
+  <iframe src="https://eval.cards/embed/eval/histogram/swissai-apertus-evals/ifeval?model=swiss-ai%2FApertus-v1.5-8B" loading="lazy" scrolling="no" title="IFEval results for Apertus 1.5 8B on Evaluation Cards"></iframe>
   <figcaption>IFEval: Apertus 1.5 8B alongside other models reported on Evaluation Cards.</figcaption>
 </figure>
 
@@ -101,7 +101,7 @@ The [UK AI Security Institute]({{ site.baseurl }}/infrastructure/2026/09/22/uk-a
 
 We'd love every model release to look like this. If you build models and want to report your evals the same way, here's how to start:
 
-- Write your results in the [EEE schema](https://github.com/evaleval/every_eval_ever). If you already use lm-evaluation-harness, the converter handles most of it. Your [Eval Card](https://evalcards.evalevalai.com) picks them up from there.
+- Write your results in the [EEE schema](https://github.com/evaleval/every_eval_ever). If you already use lm-evaluation-harness, the converter handles most of it. Your [Eval Card](https://eval.cards) picks them up from there.
 - Cross-post them through [Community Evals](https://huggingface.co/blog/eee-community-evals), so they appear on your Hugging Face model cards.
 
 If you want a hand with your first submission, reach out through [evalevalai.com](https://evalevalai.com). As for Apertus, we're working with the team to make this the default for every release. Thank you to everyone at the Swiss AI Initiative for going first.

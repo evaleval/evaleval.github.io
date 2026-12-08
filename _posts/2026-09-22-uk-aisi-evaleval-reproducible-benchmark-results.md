@@ -116,7 +116,7 @@ AISI and EvalEval have previously collaborated on research that began at a [join
 
 As AI deployment accelerates, evaluations are becoming increasingly important sources of evidence about model and system performance. Yet results are reported across many formats, platforms, and outlets, often without enough information to reproduce them. Running the evaluations again may itself be prohibitively expensive.
 
-EvalEval's mission is to improve this ecosystem through a shared reporting schema, [Every Eval Ever]({{ site.baseurl }}/projects/every-eval-ever/), and an open platform, [Evaluation Cards](https://evalcards.evalevalai.com/), that brings evaluation results and the information needed to interpret them into a common structure.
+EvalEval's mission is to improve this ecosystem through a shared reporting schema, [Every Eval Ever]({{ site.baseurl }}/projects/every-eval-ever/), and an open platform, [Evaluation Cards](https://eval.cards/), that brings evaluation results and the information needed to interpret them into a common structure.
 
 This builds naturally on AISI's work to make evaluation more efficient through [OptStop](https://arxiv.org/abs/2608.14425), more statistically rigorous through [HiBayES](https://www.aisi.gov.uk/blog/hibayes-improving-llm-evaluation-with-hierarchical-bayesian-modelling), and more standardised in areas including transcript analysis and capability elicitation. Together, AISI and EvalEval are working to diagnose gaps in evaluation reporting and build shared infrastructure to close them.
 
@@ -135,7 +135,7 @@ These results cover six frontier models: Claude Opus 4, Claude Opus 4.5, Claude 
 <figure class="evaluation-figure evaluation-figure--trajectories">
   <iframe
     scrolling="no"
-    src="https://evaleval-general-eval-card.hf.space/embed/eval/trajectories/aisi-inference-scaling/hle?panel=tokens"
+    src="https://eval.cards/embed/eval/trajectories/aisi-inference-scaling/hle?panel=tokens"
     title="Humanity's Last Exam cumulative success rate by tokens used">
   </iframe>
   <figcaption><strong>Figure 1.</strong> Performance on Humanity’s Last Exam changes with evaluation protocol and inference compute. Each curve shows the cumulative share of attempted tasks solved within a given token count, using the earliest observed success per task. When models received correctness feedback from an oracle after each attempt, they continued to solve additional tasks as token use increased.</figcaption>
@@ -146,7 +146,7 @@ When results are openly released with setup information, researchers and practit
 <figure class="evaluation-figure evaluation-figure--distribution">
   <iframe
     scrolling="no"
-    src="https://evaleval-general-eval-card.hf.space/embed/eval/distribution/aisi-inference-scaling/terminal-bench-2?view=context"
+    src="https://eval.cards/embed/eval/distribution/aisi-inference-scaling/terminal-bench-2?view=context"
     title="AISI Terminal-Bench 2.0 results in the context of other reported evaluations">
   </iframe>
   <figcaption><strong>Figure 2.</strong> AISI's Terminal-Bench 2.0 results alongside other reported evaluations for the same models, under different evaluation setups.</figcaption>
@@ -156,9 +156,9 @@ We are excited about this adoption and look forward to further standardising and
 
 ## Contribute to the shared mission
 
-- **Model developers:** [Report verified evaluation results](https://evalcards.evalevalai.com/help/get-verified).
+- **Model developers:** [Report verified evaluation results](https://eval.cards/help/get-verified).
 - **Evaluation developers:** Report benchmarks and run data using the [Every Eval Ever schema](https://github.com/evaleval/every_eval_ever).
-- **Evaluation, governance, and policy researchers:** [Explore Evaluation Cards](https://evalcards.evalevalai.com/) by benchmark or model, or use it to examine the state of evaluation reporting as a whole.
+- **Evaluation, governance, and policy researchers:** [Explore Evaluation Cards](https://eval.cards/) by benchmark or model, or use it to examine the state of evaluation reporting as a whole.
 
 ## About the EvalEval Coalition
 
@@ -177,7 +177,7 @@ The [UK AI Security Institute](https://www.aisi.gov.uk/) is a research organisat
 - [HiBayES paper](https://arxiv.org/abs/2505.05602)
 - [OptStop paper](https://arxiv.org/abs/2608.14425)
 - [Every Eval Ever]({{ site.baseurl }}/projects/every-eval-ever/)
-- [Evaluation Cards](https://evalcards.evalevalai.com/)
+- [Evaluation Cards](https://eval.cards/)
 
 <div class="citation-block">
 <span class="citation-label">BibTeX Citation</span>

@@ -38,7 +38,7 @@ Today, [the EvalEval Coalition](https://evalevalai.com/) is beta launching [Eval
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 1.5rem 0;" markdown="0">
   <a href="https://arxiv.org/abs/2606.09809"><kbd>Read the full paper here</kbd></a>
-  <a href="https://evalcards.evalevalai.com/"><kbd>Check out Evaluation Cards here</kbd></a>
+  <a href="https://eval.cards/"><kbd>Check out Evaluation Cards here</kbd></a>
   <a href="#adopt-use-and-contribute-to-evaluation-cards"><kbd>Adopt, use, get validated, contribute</kbd></a>
 </div>
 
@@ -74,12 +74,12 @@ Evaluation Cards goes the rest of the way: composing the raw data that the ecosy
 **Model metadata:** release date, parameter count, weight accessibility, all automatically pulled from community catalogs (hub-stats, models.dev) covering both open and API-hosted models.
 
 <div style="display: flex; flex-wrap: wrap; gap: 16px;">
-  <iframe src="https://evalcards.evalevalai.com/evals/artificial-analysis-llms/mmlu-pro"
+  <iframe src="https://eval.cards/evals/artificial-analysis-llms/mmlu-pro"
           style="flex: 1 1 400px; height: 800px; border: 1px solid #ddd; border-radius: 8px;"
           loading="lazy"
           title="MMLU-Pro Evaluation Card">
   </iframe>
-  <iframe src="https://evalcards.evalevalai.com/models/openai/gpt-5.5"
+  <iframe src="https://eval.cards/models/openai/gpt-5.5"
           style="flex: 1 1 400px; height: 800px; border: 1px solid #ddd; border-radius: 8px;"
           loading="lazy"
           title="GPT-5.5 Model Card">
@@ -97,7 +97,7 @@ Furthermore, Evaluation Cards is open, built by and for the wider evaluations co
 
 Evaluation Cards surfaces extremely valuable information that shouldn't be abstracted away. We’re looking for model developers to help foster transparency and ecological validity by contributing their data. We’re also looking for evaluators to share their data, setup, and config information. This way we can ensure the community is comparing evaluation data apples to apples. 
 
-Organizations that contribute their own evaluation data earn a verification badge. Verified contributors have submitted over 40% of Evaluation Cards’ data, and, through upcoming partnerships and engagements from policy and research organizations in the evaluation ecosystem, our goal is to grow this number quickly. Learn how your organization can [become verified](https://evalcards.evalevalai.com/help/get-verified).
+Organizations that contribute their own evaluation data earn a verification badge. Verified contributors have submitted over 40% of Evaluation Cards’ data, and, through upcoming partnerships and engagements from policy and research organizations in the evaluation ecosystem, our goal is to grow this number quickly. Learn how your organization can [become verified](https://eval.cards/help/get-verified).
 
 
 <img src="/assets/img/blogs/evalcards_verification_tooltip.gif"
@@ -157,7 +157,7 @@ Summary mode was designed for personae like nontechnical AI policy researchers, 
 
 Try it out using the toggle at top left:
 
-<iframe src="https://evalcards.evalevalai.com/evals/helm-capabilities/gpqa"
+<iframe src="https://eval.cards/evals/helm-capabilities/gpqa"
         width="100%"
         height="800"
         style="border: 1px solid #ddd; border-radius: 8px;"
@@ -175,16 +175,16 @@ Evaluation Cards is built as a participatory, openly-governed initiative. We mea
 
 **Research and policy community:** Consult Evaluation Cards as a resource in your model-, evaluation-, or field-level analysis and cite us in papers, reports, or policy briefs. 
 
-Check out our contributor guides with more details [here](https://evalcards.evalevalai.com/help#how-to-contribute).
+Check out our contributor guides with more details [here](https://eval.cards/help#how-to-contribute).
 
 **All stakeholders:**
 
 - Spread the word! Evaluation Cards promotes ecological validity in direct proportion to the number of those who know about it, use it, and contribute to it.
-- Explore the corpus: [Browse by model](https://evalcards.evalevalai.com/models) or [Browse by evaluation](https://evalcards.evalevalai.com/evals)
+- Explore the corpus: [Browse by model](https://eval.cards/models) or [Browse by evaluation](https://eval.cards/evals)
 - Help us build Evaluation Cards (also, we're hiring)
 - Flag [missing data](https://huggingface.co/spaces/evaleval/general-eval-card/discussions) or [incorrect scores](https://github.com/evaleval/every_eval_ever/issues)
-- [Become a verified contributor](https://evalcards.evalevalai.com/help/get-verified)
-- [Give us your feedback](https://evalcards.evalevalai.com/feedback)
+- [Become a verified contributor](https://eval.cards/help/get-verified)
+- [Give us your feedback](https://eval.cards/feedback)
 
 **What's next:**
 
