@@ -52,46 +52,39 @@ description: "Results and run details from the European Commission's study Evalu
   background: var(--bg-subtle);
 }
 
-/* Cross-origin embeds cannot auto-report their height, and `.embed-shell`
-   stretches to fill its given frame height. Heights below match the measured
-   content height of each study-panel embed across the post column's width tiers. */
-.euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 590px; }
-.euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 778px; }
-
-@media (max-width: 1343px) {
-  .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 590px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 795px; }
-}
-
-@media (max-width: 1279px) {
-  .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 608px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 871px; }
-}
-
-@media (max-width: 1023px) {
-  .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 608px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 813px; }
-}
-
-@media (max-width: 767px) {
-  .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 631px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 871px; }
-}
-
-@media (max-width: 663px) {
-  .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 738px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1061px; }
-}
-
-@media (max-width: 563px) {
-  .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 833px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1207px; }
-}
-
-@media (max-width: 463px) {
-  .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 1002px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1388px; }
-}
+/* The embeds are on another origin, so the page cannot measure them. Each
+   height below is the tallest measured content height of that embed within
+   its range of screen widths, so nothing is cut off and little is left over. */
+.euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 555px; }
+@media (max-width: 1235px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 610px; } }
+@media (max-width: 1023px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 555px; } }
+@media (max-width: 963px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 632px; } }
+@media (max-width: 661px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 688px; } }
+@media (max-width: 633px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 780px; } }
+@media (max-width: 489px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 834px; } }
+@media (max-width: 469px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 926px; } }
+@media (max-width: 439px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 986px; } }
+@media (max-width: 401px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 1022px; } }
+/* Below 360px the embeds reflow steeply, so these tiers are coarse. */
+@media (max-width: 359px) { .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 1173px; } }
+.euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 796px; }
+@media (max-width: 1105px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 814px; } }
+@media (max-width: 1023px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 796px; } }
+@media (max-width: 833px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 853px; } }
+@media (max-width: 699px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 890px; } }
+@media (max-width: 611px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1062px; } }
+@media (max-width: 551px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1116px; } }
+@media (max-width: 499px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1191px; } }
+@media (max-width: 481px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1248px; } }
+@media (max-width: 433px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1305px; } }
+@media (max-width: 405px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1358px; } }
+@media (max-width: 397px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1429px; } }
+@media (max-width: 375px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1464px; } }
+@media (max-width: 371px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1521px; } }
+@media (max-width: 363px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1563px; } }
+@media (max-width: 359px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1963px; } }
+@media (max-width: 337px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 2407px; } }
+@media (max-width: 325px) { .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 2611px; } }
 
 .euaio-collab-post .evaluation-figure figcaption {
   margin-top: 0.8rem;
@@ -158,6 +151,7 @@ description: "Results and run details from the European Commission's study Evalu
   color: var(--fg-subtle);
 }
 </style>
+
 
 On December 9th, 2026, the European Commission published [*Evaluating AI Models for Harmful Manipulation*](https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models), with authors from [CeSIA](https://cesia.org/), [Apart Research](https://apartresearch.com/), [Transluce](https://transluce.org/), [Equistamp](https://www.equistamp.com/), [Prolific](https://www.prolific.com/), [FAR.AI](https://far.ai/), [Princeton University](https://www.princeton.edu/), and the [European AI Office](https://digital-strategy.ec.europa.eu/en/policies/ai-office). The results and run details for an initial sixteen of the report's evaluations are now shared in the [Every Eval Ever (EEE)]({{ site.baseurl }}/projects/every-eval-ever/) schema and accessible on [Evaluation Cards]({{ evalcards_base }}/collections/eu-aio-harmful-manipulation), where researchers, practitioners, and policy analysts can inspect how each evaluation was set up and explore the findings alongside other reported runs.
 
