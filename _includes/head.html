@@ -1,5 +1,6 @@
 
 <head>
+    {% if page.post_preview %}<meta name="robots" content="noindex">{% endif %}
     {% comment %} Explicit og:image / twitter:image placed before {% seo %} so our tag
     takes precedence. Uses the post's image when set, falls back to the site-wide banner.
     SVGs are not supported by social crawlers, so for og:image we swap the .svg extension
