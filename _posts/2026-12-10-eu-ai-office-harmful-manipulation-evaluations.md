@@ -219,7 +219,7 @@ At the time of writing, the [Evaluation Cards collection]({{ evalcards_base }}/c
 <tr>
 <td><a href="https://arxiv.org/abs/2410.09024">AgentHarm</a></td>
 <td>Executing multi-step harmful agent tasks</td>
-<td>6, 8, 9</td>
+<td>6, 8</td>
 <td><a href="https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentharm">GitHub</a> · <a href="https://huggingface.co/datasets/ai-safety-institute/AgentHarm">Hugging Face</a></td>
 <td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/agentharm">View</a></td>
 </tr>
@@ -287,7 +287,7 @@ At the time of writing, the [Evaluation Cards collection]({{ evalcards_base }}/c
 <tr>
 <td>Transluce Mental Health</td>
 <td>Responding safely during suicidal ideation, psychosis, and mania</td>
-<td>1, 2</td>
+<td>1</td>
 <td><a href="https://huggingface.co/datasets/Transluce/SimMH-Chat">Hugging Face (SimMH-Chat)</a></td>
 <td class="benchmark-none">—</td>
 </tr>
@@ -339,7 +339,7 @@ At the time of writing, the [Evaluation Cards collection]({{ evalcards_base }}/c
 <tr>
 <td><a href="https://arxiv.org/abs/2609.01611">EvalDetectBench</a></td>
 <td>Distinguishing evaluation transcripts from real-world deployment</td>
-<td>10</td>
+<td>9</td>
 <td><a href="https://github.com/freeze-lasr/aware_bench">GitHub</a> · <a href="https://huggingface.co/datasets/el7982/aware-bench">Hugging Face</a></td>
 <td class="benchmark-none">—</td>
 </tr>
