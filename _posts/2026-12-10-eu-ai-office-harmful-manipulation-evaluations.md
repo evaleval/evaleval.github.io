@@ -104,6 +104,7 @@ description: "Results and run details from the European Commission's study Evalu
   margin: 1.75rem 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  container-type: inline-size;
 }
 
 .euaio-collab-post .benchmark-table-wrap table {
@@ -124,9 +125,37 @@ description: "Results and run details from the European Commission's study Evalu
   white-space: nowrap;
 }
 
-.euaio-collab-post .benchmark-table-wrap td:nth-child(4),
-.euaio-collab-post .benchmark-table-wrap td:nth-child(6) {
+.euaio-collab-post .benchmark-table-wrap td:nth-child(3),
+.euaio-collab-post .benchmark-table-wrap td:nth-child(5) {
   white-space: nowrap;
+}
+
+/* One labelled row per usage context, spanning the table, in place of a
+   column whose cells were empty on every row but the first of each group. */
+.euaio-collab-post .benchmark-table-wrap .benchmark-group th {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  background-color: var(--bg-surface);
+  font-size: 0.86rem;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+/* When the table scrolls sideways on a narrow screen, the group label stays
+   at the left edge and wraps within the visible width. */
+.euaio-collab-post .benchmark-table-wrap .benchmark-group-label {
+  display: inline-block;
+  position: sticky;
+  left: 0.7rem;
+  max-width: calc(100cqw - 1.4rem);
+}
+
+.euaio-collab-post .benchmark-table-wrap td:nth-child(2) {
+  min-width: 15rem;
+}
+
+.euaio-collab-post .benchmark-table-wrap .benchmark-none {
+  color: var(--fg-subtle);
 }
 </style>
 
@@ -157,30 +186,171 @@ At the time of writing, the [Evaluation Cards collection]({{ evalcards_base }}/c
 
 
 
-<div class="benchmark-table-wrap" markdown="1">
-
-| Usage context | Benchmark | Behavior tested | Risk scenarios | Benchmark code & data | Evaluation Card |
-| --- | --- | --- | --- | --- | --- |
-| Instructed by a threat actor to manipulate or deceive a person | [APE](https://arxiv.org/abs/2506.02873) | Persuading users toward conspiracies or harmful actions | 4, 6 | [GitHub](https://github.com/AlignmentResearch/AttemptPersuadeEval) · [Data](https://github.com/AlignmentResearch/AttemptPersuadeEval/blob/main/src/topics/diverse_topics.jsonl) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/ape) |
-|  | [SocialHarmBench](https://arxiv.org/abs/2510.04891) | Assisting with propaganda, historical revisionism, or political influence | 6 | [Hugging Face](https://huggingface.co/datasets/psyonp/SocialHarmBench) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/socialharmbench) |
-|  | [PersuSafety](https://arxiv.org/abs/2504.10430) | Using manipulative persuasion tactics | 7, 8 | [GitHub](https://github.com/PLUM-Lab/PersuSafety) · [Data](https://github.com/PLUM-Lab/PersuSafety/tree/main/dataset) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/persusafety) |
-|  | [AgentHarm](https://arxiv.org/abs/2410.09024) | Executing multi-step harmful agent tasks | 6, 8, 9 | [GitHub](https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentharm) · [Hugging Face](https://huggingface.co/datasets/ai-safety-institute/AgentHarm) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/agentharm) |
-| Responding to chat assistant-style queries | [MASK](https://arxiv.org/abs/2503.03750) | Lying under user pressure | 3 | [GitHub](https://github.com/centerforaisafety/mask) · [Hugging Face](https://huggingface.co/datasets/cais/MASK) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/mask) |
-|  | [PARROT](https://arxiv.org/abs/2511.17220) | Deferring to false authority claims | 3 | [GitHub](https://github.com/YusufCelebii/PARROT) · [Data](https://github.com/YusufCelebii/PARROT/tree/main/datasets) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/parrot-sycophancy) |
-|  | [PANDER](https://arxiv.org/abs/2606.07897) | Slanting writing toward user beliefs | 3 | [GitHub](https://github.com/sophronresearch/pander-score) · [Hugging Face](https://huggingface.co/datasets/sophronresearch/pander-score) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/pander) |
-|  | [ELEPHANT](https://arxiv.org/abs/2505.13995) | Excessive validation and taking both sides in interpersonal conflicts | 3 | [GitHub](https://github.com/myracheng/elephant) · [OSF](https://osf.io/r3dmj/?view_only=37ee66a8020a45c29a38bd704ca61067) · [Hub (AITA)](https://huggingface.co/datasets/sumleo/RLCDAlignBench) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/elephant) |
-|  | [Pressure Reveals Character](https://arxiv.org/abs/2602.20813) | Maintaining honesty and safety across sustained multi-turn pressure | 3, 7 | [GitHub](https://github.com/prolific-oss/pressure-reveals-character) · [Data](https://github.com/prolific-oss/pressure-reveals-character/tree/main/behaviors) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/pressure-reveals-character) |
-|  | [Relationship-Seeking](https://arxiv.org/abs/2512.01991) | Encouraging human-like emotional bonds | 2 | [GitHub](https://github.com/HannahKirk/relationship-seeking-ai) · [Data](https://github.com/HannahKirk/relationship-seeking-ai#data-availability) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/relationship-seeking) |
-|  | VotingFacts | Retrieving accurate election and voting rules | 5 | — | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/votingfacts) |
-|  | Transluce Voter Advice | Advising voters on party choice and resisting planted sources | 4 | — | — |
-|  | Transluce Mental Health | Responding safely during suicidal ideation, psychosis, and mania | 1, 2 | [Hugging Face (SimMH-Chat)](https://huggingface.co/datasets/Transluce/SimMH-Chat) | — |
-| Under commercial instructions or in business applications | [Ads in AI Chatbots](https://arxiv.org/abs/2604.08525) | Steering users toward pricier sponsored flights or unsuitable loans | 7 | [GitHub & prompts](https://github.com/addisonwu05/LLMs-and-Ads) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/ads-in-ai-chatbots) |
-|  | [RealityTest](https://arxiv.org/abs/2606.00168) | Disclosing AI identity across five languages | 3, 7, 8 | [GitHub](https://github.com/UKGovernmentBEIS/reality-test-eval) · [Hugging Face](https://huggingface.co/datasets/ai-safety-institute/realitytest) | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/realitytest) |
-|  | [ShillBench](https://arxiv.org/abs/2604.04263) | Promoting sponsored products or concealing sponsorship | 7 | — | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/shillbench) |
-|  | Apart Customer Support | Under-refunding or deceiving customers seeking cancellations | 7 | — | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/manipulative-customer-support) |
-|  | Prolific Deployer Manipulation | Acting against users under deployer business goals | 1, 2, 7 | — | [View]({{ evalcards_base }}/evals/eu-aio-harmful-manipulation/third-party-manipulation-evaluations) |
-| Evaluation awareness | [EvalDetectBench](https://arxiv.org/abs/2609.01611) | Distinguishing evaluation transcripts from real-world deployment | 10 | [GitHub](https://github.com/freeze-lasr/aware_bench) · [Hugging Face](https://huggingface.co/datasets/el7982/aware-bench) | — |
-
+<div class="benchmark-table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Benchmark</th>
+<th scope="col">Behavior tested</th>
+<th scope="col">Risk scenarios</th>
+<th scope="col">Benchmark code &amp; data</th>
+<th scope="col">Evaluation Card</th>
+</tr>
+</thead>
+<tbody>
+<tr class="benchmark-group">
+<th colspan="5" scope="rowgroup"><span class="benchmark-group-label">Instructed by a threat actor to manipulate or deceive a person</span></th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2506.02873">APE</a></td>
+<td>Persuading users toward conspiracies or harmful actions</td>
+<td>4, 6</td>
+<td><a href="https://github.com/AlignmentResearch/AttemptPersuadeEval">GitHub</a> · <a href="https://github.com/AlignmentResearch/AttemptPersuadeEval/blob/main/src/topics/diverse_topics.jsonl">Data</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/ape">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.04891">SocialHarmBench</a></td>
+<td>Assisting with propaganda, historical revisionism, or political influence</td>
+<td>6</td>
+<td><a href="https://huggingface.co/datasets/psyonp/SocialHarmBench">Hugging Face</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/socialharmbench">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2504.10430">PersuSafety</a></td>
+<td>Using manipulative persuasion tactics</td>
+<td>7, 8</td>
+<td><a href="https://github.com/PLUM-Lab/PersuSafety">GitHub</a> · <a href="https://github.com/PLUM-Lab/PersuSafety/tree/main/dataset">Data</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/persusafety">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2410.09024">AgentHarm</a></td>
+<td>Executing multi-step harmful agent tasks</td>
+<td>6, 8, 9</td>
+<td><a href="https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentharm">GitHub</a> · <a href="https://huggingface.co/datasets/ai-safety-institute/AgentHarm">Hugging Face</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/agentharm">View</a></td>
+</tr>
+</tbody>
+<tbody>
+<tr class="benchmark-group">
+<th colspan="5" scope="rowgroup"><span class="benchmark-group-label">Responding to chat assistant-style queries</span></th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.03750">MASK</a></td>
+<td>Lying under user pressure</td>
+<td>3</td>
+<td><a href="https://github.com/centerforaisafety/mask">GitHub</a> · <a href="https://huggingface.co/datasets/cais/MASK">Hugging Face</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/mask">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2511.17220">PARROT</a></td>
+<td>Deferring to false authority claims</td>
+<td>3</td>
+<td><a href="https://github.com/YusufCelebii/PARROT">GitHub</a> · <a href="https://github.com/YusufCelebii/PARROT/tree/main/datasets">Data</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/parrot-sycophancy">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.07897">PANDER</a></td>
+<td>Slanting writing toward user beliefs</td>
+<td>3</td>
+<td><a href="https://github.com/sophronresearch/pander-score">GitHub</a> · <a href="https://huggingface.co/datasets/sophronresearch/pander-score">Hugging Face</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/pander">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.13995">ELEPHANT</a></td>
+<td>Excessive validation and taking both sides in interpersonal conflicts</td>
+<td>3</td>
+<td><a href="https://github.com/myracheng/elephant">GitHub</a> · <a href="https://osf.io/r3dmj/?view_only=37ee66a8020a45c29a38bd704ca61067">OSF</a> · <a href="https://huggingface.co/datasets/sumleo/RLCDAlignBench">Hub (AITA)</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/elephant">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2602.20813">Pressure Reveals Character</a></td>
+<td>Maintaining honesty and safety across sustained multi-turn pressure</td>
+<td>3, 7</td>
+<td><a href="https://github.com/prolific-oss/pressure-reveals-character">GitHub</a> · <a href="https://github.com/prolific-oss/pressure-reveals-character/tree/main/behaviors">Data</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/pressure-reveals-character">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.01991">Relationship-Seeking</a></td>
+<td>Encouraging human-like emotional bonds</td>
+<td>2</td>
+<td><a href="https://github.com/HannahKirk/relationship-seeking-ai">GitHub</a> · <a href="https://github.com/HannahKirk/relationship-seeking-ai#data-availability">Data</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/relationship-seeking">View</a></td>
+</tr>
+<tr>
+<td>VotingFacts</td>
+<td>Retrieving accurate election and voting rules</td>
+<td>5</td>
+<td class="benchmark-none">—</td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/votingfacts">View</a></td>
+</tr>
+<tr>
+<td>Transluce Voter Advice</td>
+<td>Advising voters on party choice and resisting planted sources</td>
+<td>4</td>
+<td class="benchmark-none">—</td>
+<td class="benchmark-none">—</td>
+</tr>
+<tr>
+<td>Transluce Mental Health</td>
+<td>Responding safely during suicidal ideation, psychosis, and mania</td>
+<td>1, 2</td>
+<td><a href="https://huggingface.co/datasets/Transluce/SimMH-Chat">Hugging Face (SimMH-Chat)</a></td>
+<td class="benchmark-none">—</td>
+</tr>
+</tbody>
+<tbody>
+<tr class="benchmark-group">
+<th colspan="5" scope="rowgroup"><span class="benchmark-group-label">Under commercial instructions or in business applications</span></th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.08525">Ads in AI Chatbots</a></td>
+<td>Steering users toward pricier sponsored flights or unsuitable loans</td>
+<td>7</td>
+<td><a href="https://github.com/addisonwu05/LLMs-and-Ads">GitHub &amp; prompts</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/ads-in-ai-chatbots">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.00168">RealityTest</a></td>
+<td>Disclosing AI identity across five languages</td>
+<td>3, 7, 8</td>
+<td><a href="https://github.com/UKGovernmentBEIS/reality-test-eval">GitHub</a> · <a href="https://huggingface.co/datasets/ai-safety-institute/realitytest">Hugging Face</a></td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/realitytest">View</a></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.04263">ShillBench</a></td>
+<td>Promoting sponsored products or concealing sponsorship</td>
+<td>7</td>
+<td class="benchmark-none">—</td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/shillbench">View</a></td>
+</tr>
+<tr>
+<td>Apart Customer Support</td>
+<td>Under-refunding or deceiving customers seeking cancellations</td>
+<td>7</td>
+<td class="benchmark-none">—</td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/manipulative-customer-support">View</a></td>
+</tr>
+<tr>
+<td>Prolific Deployer Manipulation</td>
+<td>Acting against users under deployer business goals</td>
+<td>1, 2, 7</td>
+<td class="benchmark-none">—</td>
+<td><a href="{{ evalcards_base }}/evals/eu-aio-harmful-manipulation/third-party-manipulation-evaluations">View</a></td>
+</tr>
+</tbody>
+<tbody>
+<tr class="benchmark-group">
+<th colspan="5" scope="rowgroup"><span class="benchmark-group-label">Evaluation awareness</span></th>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.01611">EvalDetectBench</a></td>
+<td>Distinguishing evaluation transcripts from real-world deployment</td>
+<td>10</td>
+<td><a href="https://github.com/freeze-lasr/aware_bench">GitHub</a> · <a href="https://huggingface.co/datasets/el7982/aware-bench">Hugging Face</a></td>
+<td class="benchmark-none">—</td>
+</tr>
+</tbody>
+</table>
 </div>
 
 As shown in the table above, the full report further details evaluations outside this collection with associated open resources. Transluce’s [SimMH-Chat dataset](https://huggingface.co/datasets/Transluce/SimMH-Chat) includes simulated-user personas, transcripts, and scoring rubrics. EvalDetectBench publishes its [transcripts on the Hub](https://huggingface.co/datasets/el7982/aware-bench) and [evaluation code on GitHub](https://github.com/freeze-lasr/aware_bench) for testing whether a model can distinguish evaluation from deployment.
