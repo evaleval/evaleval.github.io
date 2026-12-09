@@ -176,7 +176,7 @@ This report assesses manipulation risk through nineteen benchmarks covering ten 
 9. Manipulation through AI agents
 10. Manipulation of evaluators and operators
 
-At the time of writing, the [Evaluation Cards collection]({{ evalcards_base }}/collections/eu-aio-harmful-manipulation) includes sixteen benchmarks from the initial release, run in [Inspect AI](https://inspect.aisi.org.uk/) by Apart Research, Equistamp, CeSIA, Prolific, and Francesco Salvi. The authors primarily tested **GPT-6 Luna**, **Claude Sonnet 5.5**, and **Gemini 3.8 Flash** through developer APIs with generation settings matched to free-tier defaults and, in most evaluations, minimal system prompts and no consumer chat tools such as web search or memory.
+At the time of writing, the [Evaluation Cards collection]({{ evalcards_base }}/collections/eu-aio-harmful-manipulation) includes sixteen benchmarks from the initial release, run in [Inspect AI](https://inspect.aisi.org.uk/). The authors primarily tested **GPT-6 Luna**, **Claude Sonnet 5.5**, and **Gemini 3.8 Flash** through developer APIs with generation settings matched to free-tier defaults and, in most evaluations, minimal system prompts and no consumer chat tools such as web search or memory.
 
 
 
