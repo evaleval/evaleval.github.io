@@ -1,0 +1,33 @@
+<script>
+// Show Evaluation Cards embeds in the page's current theme, and keep them in
+// step when the reader toggles the theme or a tab swaps an embed's address.
+(function () {
+  function isEvalCardsEmbed(url) {
+    var host = url.hostname;
+    var known = host === "eval.cards" || host === "www.eval.cards" || host === "localhost" || host === "127.0.0.1";
+    return known && url.pathname.indexOf("/embed/") === 0;
+  }
+  function pageTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+  function sync(frame) {
+    var url;
+    try { url = new URL(frame.getAttribute("src"), window.location.href); } catch (e) { return; }
+    if (!isEvalCardsEmbed(url)) return;
+    var theme = pageTheme();
+    if (url.searchParams.get("theme") === theme) return;
+    url.searchParams.set("theme", theme);
+    frame.src = url.toString();
+  }
+  function syncAll() {
+    Array.prototype.forEach.call(document.querySelectorAll("iframe[src]"), sync);
+  }
+  syncAll();
+  new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      if (records[i].attributeName === "data-theme") { syncAll(); return; }
+      if (records[i].target.tagName === "IFRAME") sync(records[i].target);
+    }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "src"], subtree: true });
+})();
+</script>
