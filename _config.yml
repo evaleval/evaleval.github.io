@@ -32,6 +32,7 @@ theme: minima  # You can override this with your custom layout or remove if not 
 
 # Exclude folders you don't want Jekyll to process
 exclude:
+  - _posts/2000-01-01-blog-template.md
   - Gemfile
   - Gemfile.lock
   - node_modules

@@ -17,7 +17,9 @@ Sorting is done manually within the yaml file to reduce rendering time in Liquid
 
 ### `_posts/`
 Contains blog posts. Templates follow standard Jekyll post structure. 
-New posts can be added by duplicating `_posts/2000-01-01-blog-template.md` and updating the front matter and content. You can temporarily hide a post with `published: false`
+Duplicate `_posts/2000-01-01-blog-template.md`, rename it, and update its front matter and content. Set `published: false` to share an unlisted preview. After deployment, anyone with the normal post URL can read it. The homepage, blog index, feed, and sitemap omit previews, and the page asks search engines to skip indexing it.
+
+To list the post, remove `published: false` or set `published: true`. A future-dated post stays unlisted until the first build on or after its publication date, using the same URL throughout.
 
 ### `_projects/`
 Lists current EvalEval projects.
