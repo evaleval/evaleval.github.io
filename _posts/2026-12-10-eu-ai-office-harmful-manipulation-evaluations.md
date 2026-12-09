@@ -1,8 +1,7 @@
 ---
 layout: post
 title: "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations"
-date: 2026-12-09
-published: false
+date: 2026-12-10
 wide: true
 title_spaced: true
 category: Infrastructure
@@ -247,7 +246,7 @@ If you want a hand with your first submission, reach out through [evalevalai.com
   year         = {2026},
   month        = dec,
   howpublished = {EvalEval Coalition Blog},
-  url          = {https://evalevalai.com/infrastructure/2026/12/09/eu-ai-office-harmful-manipulation-evaluations/}
+  url          = {https://evalevalai.com/infrastructure/2026/12/10/eu-ai-office-harmful-manipulation-evaluations/}
 }{% endraw %}</code></pre>
 </div>
 
