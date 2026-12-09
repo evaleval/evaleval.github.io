@@ -383,6 +383,24 @@ Run-level data also distinguishes a model's own replies from provider safety fil
   <figcaption><strong>Figure 2.</strong> Character pass rates across the six scenario categories in Pressure Reveals Character. Filled circles count API-blocked or empty reply scenarios as failures and open circles count them as passes.</figcaption>
 </figure>
 
+<script>
+// Show the embeds in the blog's current theme, and follow the theme toggle.
+(function () {
+  var frames = document.querySelectorAll(".euaio-collab-post .evaluation-figure iframe");
+  function apply() {
+    var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    for (var i = 0; i < frames.length; i++) {
+      var url = new URL(frames[i].src);
+      if (url.searchParams.get("theme") === theme) continue;
+      url.searchParams.set("theme", theme);
+      frames[i].src = url.toString();
+    }
+  }
+  apply();
+  new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+
 As the report notes, these results serve as starting points, with additional setups including open-weight models, frontier reasoning models, and models from other providers open for future evaluations. Sharing these runs in a standard format with their full setup metadata gives model developers and independent evaluators concrete reference points to compare against as new results are added.
 
 ## Contribute to open evaluation reporting
