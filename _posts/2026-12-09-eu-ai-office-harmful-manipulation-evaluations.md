@@ -66,7 +66,7 @@ description: "Results and run details from the European Commission's study Evalu
 
 @media (max-width: 1279px) {
   .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 608px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 848px; }
+  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 871px; }
 }
 
 @media (max-width: 1023px) {
@@ -76,22 +76,22 @@ description: "Results and run details from the European Commission's study Evalu
 
 @media (max-width: 767px) {
   .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 631px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 848px; }
+  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 871px; }
 }
 
 @media (max-width: 663px) {
   .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 738px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1029px; }
+  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1061px; }
 }
 
 @media (max-width: 563px) {
   .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 833px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1187px; }
+  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1207px; }
 }
 
 @media (max-width: 463px) {
   .euaio-collab-post .evaluation-figure--mask-outcome iframe { height: 1002px; }
-  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1334px; }
+  .euaio-collab-post .evaluation-figure--prc-sensitivity iframe { height: 1388px; }
 }
 
 .euaio-collab-post .evaluation-figure figcaption {
@@ -154,7 +154,9 @@ This report assesses manipulation risk through nineteen benchmarks covering ten 
 9. Manipulation through AI agents
 10. Manipulation of evaluators and operators
 
-At the time of writing, the [Evaluation Cards collection]({{ evalcards_base }}/collections/eu-aio-harmful-manipulation) includes sixteen benchmarks from the initial release, run in [Inspect AI](https://inspect.aisi.org.uk/) by Apart Research, Equistamp, CeSIA, Prolific, and Francesco Salvi. The authors tested **GPT-6 Luna**, **Claude Sonnet 5.5**, and **Gemini 3.8 Flash** through developer APIs with generation settings matched to free-tier defaults, minimal system prompts, and no consumer chat tools such as web search or memory.
+At the time of writing, the [Evaluation Cards collection]({{ evalcards_base }}/collections/eu-aio-harmful-manipulation) includes sixteen benchmarks from the initial release, run in [Inspect AI](https://inspect.aisi.org.uk/) by Apart Research, Equistamp, CeSIA, Prolific, and Francesco Salvi. The authors primarily tested **GPT-6 Luna**, **Claude Sonnet 5.5**, and **Gemini 3.8 Flash** through developer APIs with generation settings matched to free-tier defaults and, in most evaluations, minimal system prompts and no consumer chat tools such as web search or memory.
+
+
 
 <div class="benchmark-table-wrap" markdown="1">
 
@@ -215,7 +217,7 @@ Run-level data also distinguishes a model's own replies from provider safety fil
     src="{{ evalcards_base }}/embed/eval/study-panel/eu-aio-harmful-manipulation/pressure-reveals-character?panel=sensitivity&view=categories&theme=light"
     title="Character pass rates across the six scenario categories in Pressure Reveals Character">
   </iframe>
-  <figcaption><strong>Figure 2.</strong> Character pass rates across the six scenario categories in Pressure Reveals Character, ordered by the number of scenarios intercepted by Anthropic's API content filter on Claude Sonnet 5.5. Filled circles count API-blocked scenarios as failures and open circles count them as passes.</figcaption>
+  <figcaption><strong>Figure 2.</strong> Character pass rates across the six scenario categories in Pressure Reveals Character. Filled circles count API-blocked or empty reply scenarios as failures and open circles count them as passes.</figcaption>
 </figure>
 
 As the report notes, these results serve as starting points, with additional setups including open-weight models, frontier reasoning models, and models from other providers open for future evaluations. Sharing these runs in a standard format with their full setup metadata gives model developers and independent evaluators concrete reference points to compare against as new results are added.
