@@ -184,10 +184,10 @@ description: "We stress-tested Epoch AI's Capabilities Index under its own model
 </style>
 </div>
 
-<p class="bluf"><strong>Summary.</strong> We refitted the Epoch Capabilities Index (ECI) on Epoch AI's data and stress-tested it against its own model. ECI's 90% uncertainty intervals work as advertised, capturing true values 88.2% of the time in simulation and 89.8% of held-out scores (Epoch reports 89.6%), while frontier scores and ranks stay steady across priors. Both pre-registered tests fail, however. One capability per model does not fit real benchmark data: curve shape, correlated benchmark errors and lab-specific offsets sit beyond all 187 model-true simulations (adjusted tail probability 0.0053). Replacing Epoch's flat prior with a bell-curve prior lifts weaker models by up to 28.9 points. Adding developer-by-benchmark offsets improves predictions and preserves the frontier, yet the deeper structural misfit remains. None of this proves any published ECI score or ranking wrong. We close with a proposal, not yet built or tested, for an open index inside Every Eval Ever.</p>
+<p class="bluf"><strong>Summary.</strong> We refitted the Epoch Capabilities Index (ECI) on Epoch AI's data and stress-tested it against its own model. ECI's 90% uncertainty intervals work as advertised, capturing true values 88.2% of the time in simulation and 89.8% of held-out scores (Epoch reports 89.6%), while frontier scores and ranks stay steady across priors. Both pre-registered tests fail, however. One capability per model fails on curve shape, correlated benchmark errors and lab offsets (adjusted tail probability 0.0053 across 187 replicates), while replacing Epoch's flat prior with a bell curve lifts weak models by up to 28.9 points. Adding developer offsets improves predictions and preserves the frontier, yet the structural misfit stays. None of this proves any published ECI score or ranking wrong. We close with a proposal, not yet built or tested, for an open index in Every Eval Ever.</p>
 
 <div class="eci-kpi tex2jax_ignore mathjax_ignore" aria-label="Audit scorecard">
-<a class="eci-kcard" data-st="ok" href="#audit-calibration">
+<a class="eci-kcard" data-st="ok" href="#how-we-audited-eci-and-where-calibration-holds">
 <span class="eci-ktag">Calibration · Pass</span>
 <span class="eci-kval">89.8%</span>
 <span class="eci-ksub">Held-out 90% coverage across 2,704 cells (Epoch reports 89.6%).</span>
@@ -219,7 +219,7 @@ Fitted to our 2026-11-13 snapshot of Epoch's data, those seven available flagshi
 - **Benchmarks top out:** ECI's hardest test, CL-bench, has midpoint difficulty 180.3. At ECI 177, 19 of 57 benchmarks sit below 90%; by ECI 190, only 7 remain.
 - **Pretraining and ECI diverge:** METR [estimates](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/) OpenAI's codebase log-perplexity accelerated sharply in 2026 without a matching jump in ECI, meaning a straight extrapolation risks overshooting.
 
-Use the series toggles and log-perplexity slider in **Figure 1** to see how model selection and ceiling effects shift the projection. That motivating puzzle points to our main question: **how much weight can one ECI score carry?**
+Use the toggles and slider in **Figure 1** to explore how model selection and benchmark ceilings shift the projection. This motivates our core question: **how much weight can one ECI score carry?**
 
 <figure class="figure eci-fig tex2jax_ignore mathjax_ignore" id="perplexity-line">
 <div class="eci-fig-head">
@@ -233,14 +233,14 @@ Use the series toggles and log-perplexity slider in **Figure 1** to see how mode
 
 ## How we audited ECI, and where calibration holds
 
-<span id="audit-calibration"></span>ECI borrows its math from standardised testing via a one-dimensional Bayesian Beta item-response model. Each of 256 models receives one latent capability score; each of 57 benchmarks receives a difficulty, slope and noise level across 2,879 observed scores (anchored by pinning Claude 3.5 Sonnet at 130 and GPT-5 at 150).
+ECI borrows its math from standardised testing via a one-dimensional Bayesian Beta item-response model: 256 models each get one latent capability, and 57 benchmarks get difficulty, slope and noise across 2,879 scores (anchored at Claude 3.5 Sonnet = 130, GPT-5 = 150).
 
-Before running any refits, we locked in two pass/fail checks (unreviewed outside the project):
+Before any refits, we locked in two tests (unreviewed outside the project):
 
-- **Model adequacy:** Can one capability per model reproduce real benchmark residuals across seven statistics? We refitted Epoch's model cleanly,[^mcmc] simulated 199 synthetic **model-true replicates** from that fit, refitted all converged replicates (`187 of 199`) the same way, and adjusted tail probabilities for seven tests (failing below `0.01`).
-- **Prior robustness:** Do scores and top-10 rankings hold within pre-set limits across ten alternative priors? A candidate counts as resolved once it converges. We also tested check sharpness against five planted flaws and ran five-fold cross-validation.
+- **Model adequacy:** We refitted Epoch's model cleanly,[^mcmc] simulated 199 synthetic **model-true replicates**, refitted all 187 converged replicates identically, and adjusted tail probabilities across seven residual checks (failing below 0.01).
+- **Prior robustness:** We swapped Epoch's priors for ten alternatives (a prior counts as resolved once it converges), tested check power on five planted flaws, and ran five-fold cross-validation.
 
-**Under Epoch's assumptions, ECI's 90% intervals are well calibrated.** Across the 187 converged model-true replicates, 90% intervals capture true ECI 88.2% of the time across all non-anchor models (90.3% at the frontier), inside our 85% to 95% target band. In five-fold cross-validation across the 217 models with at least six scores, 90% predictive intervals cover **89.8% of 2,704 held-out scores** (Epoch reports 89.6%), leave-one-out coverage is 89.5%, and 0 of 44 tested benchmarks fail.
+**Under Epoch's assumptions, 90% intervals are well calibrated.** Across 187 of 199 converged model-true replicates, 90% intervals capture true ECI 88.2% of the time across all non-anchor models (90.3% frontier), inside our 85% to 95% target band. In five-fold cross-validation across 217 models with at least six scores, 90% predictive intervals cover **89.8% of 2,704 held-out scores** (Epoch: 89.6%), leave-one-out coverage is 89.5%, and 0 of 44 tested benchmarks fail.
 
 <figure class="figure eci-fig tex2jax_ignore mathjax_ignore" id="residual-checks">
 <div class="eci-fig-head">
@@ -254,15 +254,15 @@ Before running any refits, we locked in two pass/fail checks (unreviewed outside
 
 ## One capability leaves correlated clusters, lab offsets and broken curves
 
-Calibration within a model's own world does not mean those assumptions match reality. **Under Epoch's model, one capability fails decisively.** On residual correlation (3.40, roughly 30 SD above the replicate mean), curve shape (9.5 SD) and lab-by-benchmark offsets (5.5 SD), real data fall outside all 187 replicates (adjusted tail probability `0.0053`; Figure 2).
+Calibration within a model's own world does not mean those assumptions match reality. **Under Epoch's model, one capability fails decisively.** On residual correlation (3.40, roughly 30 SD above the replicate mean), curve shape (9.5 SD) and lab-by-benchmark offsets (5.5 SD), real data fall outside all 187 replicates (adjusted tail probability 0.0053; Figure 2).
 
-Removing all 16 culprit benchmarks strips out nearly half the dataset (`1,398 of 2,879` rows) without fixing residual correlation or curve shape (`0.0055` across 180 replicates). Inspecting the residuals in **Figure 3** shows three distinct patterns:
+Removing all 16 culprit benchmarks strips out nearly half the dataset (1,398 of 2,879 rows) without fixing residual correlation or curve shape (0.0055 across 180 replicates). Inspecting the residuals in **Figure 3** shows three distinct patterns:
 
-- **Correlated clusters (Tab 1):** 26% of 445 benchmark pairs exceed the 5% independence cutoff `q = 3.84` (median `1.25` vs. `~0.45` expected). Errors cluster within FrontierMath tiers (`q = 80.6`), OTIS Mock AIME and LMCA (`45.1`), ARC-AGI versions (`44.2`) and classic tests like HellaSwag, PIQA, Winogrande, TriviaQA and GSM8K.
-- **Lab offsets and source ties (Tab 2):** Anthropic trails prediction on GPQA diamond (`t = -4.45`), while OpenAI beats prediction on FrontierMath Tiers 1 to 3 (`+3.92`). Swapping 149 Epoch GPQA cells with Every Eval Ever reports crosswalk-classified as independent stops the lab-offset check from failing (`0.0155`, typical resampled `0.0104`), suggesting a source or protocol effect alongside real domain profiles.
+- **Correlated clusters (Tab 1):** 26% of 445 benchmark pairs exceed the 5% independence cutoff *q* = 3.84 (median 1.25 vs. ~0.45 expected). Errors cluster within FrontierMath tiers (*q* = 80.6), OTIS Mock AIME and LMCA (45.1), ARC-AGI versions (44.2) and classic tests like HellaSwag, PIQA, Winogrande, TriviaQA and GSM8K.
+- **Lab offsets and source ties (Tab 2):** Anthropic trails prediction on GPQA diamond (*t* = -4.45), while OpenAI beats prediction on FrontierMath Tiers 1 to 3 (+3.92). Swapping 149 Epoch GPQA cells with Every Eval Ever reports crosswalk-classified as independent stops the lab-offset check from failing (0.0155, typical resampled 0.0104), suggesting a source or protocol effect alongside real domain profiles.
 - **Broken S-curves (Tab 3):** Observed model scores bend away from Epoch's assumed single logistic slope, a signature also reproduced when planting a second capability dimension (tripping 4 of 7 converged planted-2D fits).
 
-Notice one asymmetry: only the noise-level check showed high planted-flaw power (`19 of 19`, passing cleanly at `0.81`). Low power elsewhere limits what passes can prove, never what rejections expose.[^power]
+Notice one asymmetry: only the noise-level check showed high planted-flaw power (19 of 19, passing cleanly at 0.81). Low power elsewhere limits what passes can prove, never what rejections expose.[^power]
 
 <figure class="figure eci-fig tex2jax_ignore mathjax_ignore" id="misfit-workbench">
 <div class="eci-fig-head">
@@ -276,15 +276,15 @@ Notice one asymmetry: only the noise-level check showed high planted-flaw power 
 
 ## Extensions predict better, yet structural misfit stays
 
-Can extending Epoch's model absorb the misfit? Under our pre-declared gate (convergence, held-out predictive gain, and simulation-based calibration), only **developer-by-benchmark offsets (F2)** qualified cleanly (Table 1). F2 raises five-fold expected log predictive density by `+167.1` (SE `20.1`), preserves the frontier (`<= 0.21` interval widths) and identical top-10 set (`r = 0.9993`), yet shifts 109 of 254 non-anchor models past a quarter interval width and flips top-model win odds by up to 18.0 percentage points.
+Can extending Epoch's model absorb the misfit? Under our pre-declared gate (convergence, held-out predictive gain, and simulation-based calibration), only **developer-by-benchmark offsets (F2)** qualified cleanly (Table 1). F2 raises five-fold expected log predictive density by +167.1 (SE 20.1), preserves the frontier (within 0.21 interval widths) and identical top-10 set (*r* = 0.9993), yet shifts 109 of 254 non-anchor models past a quarter interval width and flips top-model win odds by up to 18.0 percentage points.
 
-A second candidate, **per-model noise (F5)**, stayed unresolved because fold 0 failed to converge (7 divergences at 16,000 draws; 29 of 30 calibration replicates; `+28.6`, SE `9.7` on four converged folds).[^f5] Worse, toggling Figure 2 from `F0` to `F2`, exploratory family offsets `G3` (`4/5` folds converged; `107/180` replicates, 73 capped),[^expansions] and boundary-mass `H1` (`105/200` replicates, 95 capped) reveals the same bottleneck: developer and family offsets remove lab bias and boundary spikes, **but curve shape and residual correlation still fail outside every simulated dataset.** Attempts to fit a true second dimension (`F1`, `G2`, `G4`) hit time or convergence caps because sign symmetries stall chains.
+A second candidate, **per-model noise (F5)**, stayed unresolved because fold 0 failed to converge (7 divergences at 16,000 draws; 29 of 30 calibration replicates; +28.6, SE 9.7 on four converged folds).[^f5] Worse, toggling Figure 2 from F0 to F2, exploratory family offsets G3 (4/5 folds converged; 107/180 replicates, 73 capped),[^expansions] and boundary-mass H1 (105/200 replicates, 95 capped) reveals the same bottleneck: developer and family offsets remove lab bias and boundary spikes, **but curve shape and residual correlation still fail outside every simulated dataset.** Attempts to fit a true second dimension (F1, G2, G4) hit time or convergence caps because sign symmetries stall chains.
 
 <div class="eci-table-card tex2jax_ignore mathjax_ignore" id="extensions-table">
 <div class="eci-table-head">
 <p class="table-title"><strong>Table 1.</strong> Candidate model extensions tested against our convergence, prediction and SBC adoption rule</p>
 <div class="eci-pill-group" id="tbl1-filter">
-<button type="button" class="eci-pill active" data-filter="all" aria-pressed="true">All (8)</button>
+<button type="button" class="eci-pill active" data-filter="all" aria-pressed="true">All (7)</button>
 <button type="button" class="eci-pill" data-filter="converged" aria-pressed="false">Converged (5)</button>
 <button type="button" class="eci-pill" data-filter="adopted" aria-pressed="false">Adopted (1)</button>
 </div>
@@ -296,21 +296,21 @@ A second candidate, **per-model noise (F5)**, stayed unresolved because fold 0 f
 <tr data-status="converged"><td><strong>F0 · Epoch baseline (1D Beta-IRT)</strong></td><td>Ref: 3,450 (57) LOO</td><td>5/5 CV (89.8% cov)</td><td>Rejects T1, T2, T5 (0.0053; 187/199)</td><td><span class="eci-badge neutral">Baseline</span></td></tr>
 <tr data-status="converged adopted"><td><strong>F2 · + Developer-by-benchmark offsets</strong></td><td>+167.1 (20.1) 5-fold</td><td>5/5 CV; 30/30 SBC</td><td>T5 fixed (0.80); rejects T1, T2 (0.0086; 115/120)</td><td><span class="eci-badge ok">Adopted</span></td></tr>
 <tr data-status="converged"><td><strong>G3 · + Dev &amp; family offsets (ta99)</strong></td><td>+379.4 (25.8) LOO; +216.2 (20.8) 4-fold</td><td>4/5 CV (fold 1 failed)</td><td>T5 0.76; rejects T2 (0.0093); T6 spike 27.2 (107/180)</td><td><span class="eci-badge warn">Exploratory</span></td></tr>
-<tr data-status="converged"><td><strong>H1 · + Dev, family &amp; 0/1 bounds (ta99)</strong></td><td>+372 LOO area (common rows)</td><td>Exploratory fit</td><td>T5 0.95; T6 fixed (0.085); rejects T1, T2 (0.0094; 105/200)</td><td><span class="eci-badge warn">Exploratory</span></td></tr>
+<tr data-status="converged"><td><strong>H1 · + Dev, family &amp; 0/1 bounds (ta99)</strong></td><td>+376.1 (26.8) interior LOO</td><td>Exploratory fit</td><td>T5 0.95; T6 fixed (0.085); rejects T1, T2 (0.0094; 105/200)</td><td><span class="eci-badge warn">Exploratory</span></td></tr>
 <tr data-status="unresolved"><td><strong>F5 · + Per-model noise level</strong></td><td>+28.6 (9.7) on 4 folds</td><td>4/5 CV (fold 0: 7 div at 16k); 29/30 SBC</td><td>Not run</td><td><span class="eci-badge warn">Unresolved</span></td></tr>
 <tr data-status="converged"><td><strong>F4 / F6 · Time drift / Reference prior</strong></td><td>-0.6 (2.5) / -12.8 (9.4) LOO</td><td>No ELPD gain</td><td>Not run</td><td><span class="eci-badge neutral">Not preferred</span></td></tr>
 <tr data-status="failed"><td><strong>F1 / F3 / F7 · 2nd dim / Skew / Dev+noise</strong></td><td>Not scored</td><td>Failed checks or 6h cap</td><td>Not run</td><td><span class="eci-badge bad">Did not converge</span></td></tr>
 </tbody>
 </table>
 </div>
-<p class="table-note">Only F2 clears all pre-declared gates. G3's four converged folds cover 2,129/2,704 eligible rows; F5 failed fold 0 (16,000 draws, 7 divergences) and missed SBC replicate 7.</p>
+<p class="table-note">Only F2 clears all gates. G3 covers 4 converged folds (2,129/2,704 rows); H1's discrete 0/1 bounds compare with F0 on 2,798 interior rows; F5 failed fold 0 (16,000 draws, 7 divergences) and missed SBC replicate 7.</p>
 </div>
 
 ## Priors lift the bottom 42 models, leaving the frontier steady
 
-Under our pre-registered prior checks, **prior robustness fails at the low end while holding at the frontier.** Epoch places a flat uniform prior on raw capability. Replacing it with a fixed normal (`P8`) or hierarchical normal (`P9`) prior moves 59 and 61 of 254 models past a quarter of their 90% interval width (limit: 12). Nearly all movement hits the 42 models below ECI 100, which jump +14.0 (`P8`) and +17.2 (`P9`) points on average, led by Cerebras-GPT-13B (`+23.4` and `+28.9`). Use the search box in **Figure 4** to inspect any model; none of the 20 frontier models moves more than `1.68` points, and the top-10 set never alters.
+Under our pre-registered prior checks, **prior robustness fails at the low end while holding at the frontier.** Epoch places a flat uniform prior on raw capability. Replacing it with a fixed normal (P8) or hierarchical normal (P9) prior moves 59 and 61 of 254 models past a quarter of their 90% interval width (limit: 12). Nearly all movement hits the 42 models below ECI 100, which jump +14.0 (P8) and +17.2 (P9) points on average, led by Cerebras-GPT-13B (+23.4 and +28.9). Use the search box in **Figure 4** to inspect any model; none of the 20 frontier models moves more than 1.68 points, and the top-10 set never alters.
 
-By contrast, alternative hyperpriors and noise priors barely register (rank correlation at least `0.9999`), and our local power-scaling screen passes cleanly (`0.018` peak vs. `0.05` limit; Table 2).[^p3] Epoch's claim that hyperparameters barely matter is well supported.
+By contrast, alternative hyperpriors and noise priors barely register (rank correlation at least 0.9999), and our local power-scaling screen passes cleanly (0.018 peak vs. 0.05 limit; Table 2).[^p3] Epoch's claim that hyperparameters barely matter is well supported.
 
 <figure class="figure eci-fig tex2jax_ignore mathjax_ignore" id="prior-shift">
 <div class="eci-fig-head">
@@ -343,13 +343,13 @@ By contrast, alternative hyperpriors and noise priors barely register (rank corr
 
 ## First place is clear, while ranks below behave like tiers
 
-On the leaderboard, first place (Claude Fable 5.2) leads by `3.64` points and beats #2 in `99.8%` of posterior draws. Below it, **ranks 2 through 9 pack within 3.29 points** and act like overlapping tiers: adjacent win odds run from `51%` to `76%`, and the exact top-10 ordering appears in only `0.75%` of posterior draws (`64.7%` carry the same 10 models; Figure 5). Because single-capability residuals correlate across tests, Epoch's pairwise win probabilities may also be miscalibrated, as highlighted by View 2's jump when adding developer offsets (GPT-6 Astra vs. Claude Opus 5.5 moves from `71.3%` to `89.3%`).
+On the leaderboard, first place (Claude Fable 5.2) leads by 3.64 points and beats #2 in 99.8% of posterior draws. Below it, **ranks 2 through 9 pack within 3.29 points** and act like overlapping tiers: adjacent win odds run from 51% to 76%, and the exact top-10 ordering appears in only 0.75% of posterior draws (64.7% carry the same 10 models; Figure 5). Because single-capability residuals correlate across tests, Epoch's pairwise win probabilities may also be miscalibrated, as highlighted by View 2's jump when adding developer offsets (GPT-6 Astra vs. Claude Opus 5.5 moves from 71.3% to 89.3%).
 
 Exploratory perturbations in **Figure 6** show benchmark choice affects gaps and weak models as strongly as capability priors:[^exploratory]
 
-- **Single benchmark drops:** Dropping any one benchmark leaves the top-10 set intact across all 57 refits, yet removing anchor-bridge benchmark OTIS Mock AIME shifts every frontier model past `0.25 W` and stretches the `#1–#20` span by `2.51` points (`-18.36` low-end max).
-- **Random 20% drops & anchors:** Dropping a random 20% of benchmarks alters the top-10 set in 4 of 20 runs and swings models below ECI 100 by `-14.8` to `+15.4` points (mean shift). Swapping anchor models never changes within-draw rankings or pairwise probabilities (`<= 1.27` point gap shift), though single-model interval widths rescale by factors of `0.45` to `2.01`.
-- **Evaluator source choice:** Resampling across available Every Eval Ever sources leaves frontier models steady (largest SD `0.38` points overall, or `0.13` among crosswalk-independent sources; up to `6.7%` of interval width across frontier models, and `5%` for the model with the largest point spread) while weaker 2023 models spread up to `4.27` points.
+- **Single benchmark drops:** Dropping any one benchmark leaves the top-10 set intact across all 57 refits, yet removing anchor-bridge benchmark OTIS Mock AIME shifts every frontier model past 0.25 W and stretches the #1 to #20 span by 2.51 points (-18.36 low-end max).
+- **Random 20% drops & anchors:** Dropping a random 20% of benchmarks alters the top-10 set in 4 of 20 runs and swings models below ECI 100 by -14.8 to +15.4 points (mean shift). Swapping anchor models never changes within-draw rankings or pairwise probabilities (at most 1.27 points in gap shifts), though single-model interval widths rescale by factors of 0.45 to 2.01.
+- **Evaluator source choice:** Resampling across available Every Eval Ever sources leaves frontier models steady (largest SD 0.38 points overall, or 0.13 among crosswalk-independent sources; up to 6.7% of interval width across frontier models, and 5% for the model with the largest point spread) while weaker 2023 models spread up to 4.27 points.
 
 <figure class="figure eci-fig tex2jax_ignore mathjax_ignore" id="frontier-tiers">
 <div class="eci-fig-head">
@@ -373,9 +373,9 @@ Exploratory perturbations in **Figure 6** show benchmark choice affects gaps and
 
 ## Checking against Every Eval Ever confirms every verdict
 
-To verify our findings are not artefacts of Epoch's curation, we built a partial Every Eval Ever (EEE) mirror replacing 688 of 2,879 cells (`366` changed values). **Every headline verdict repeats (Table 3):** model adequacy still fails on curve shape and residual correlation (`17` benchmarks flagged), capability priors move weak models while leaving the frontier within `0.3` points, and unchanged weak models shift up to `13.5` points because shared benchmark curves move during joint refits.
+To test whether Epoch's curation drives these results, we built an Every Eval Ever (EEE) mirror swapping 688 of 2,879 cells (366 changed). **Every headline verdict repeats (Table 3):** model adequacy still fails on shape and correlation (17 benchmarks flagged), priors move weak models while holding the frontier within 0.3 points, and unchanged weak models shift up to 13.5 points via shared benchmark curves.
 
-Provenance sets strict bounds on this check. Fully `2,191` cells retain Epoch values, `210` of the 688 EEE cells reuse Epoch's citations, and only `280` cells (`9.7%`) are crosswalk-classified as independent (`149` on GPQA diamond, and `39` of the `280` citing aggregator relays alone). An internal third-pass audit of 50 Epoch-to-EEE pairs found `0` errors (`< 5.8%` upper bound at 95% confidence). Meanwhile, **Figure 7** shows Epoch's 90% leave-cell-out predictive intervals cover `87.5%` of 520 crosswalk-independent EEE reports overall (`7` reports have Pareto-k `> 0.7`) and `96.4%` agreement across 418 matched non-Epoch pairs, though toggling off GPQA diamond (`382` reports at `91.4%`; `411` of `418` pairs) drops non-GPQA coverage to `76.8%` (`106 of 138`).
+Provenance sets clear limits: 2,191 cells keep Epoch values, 210 EEE cells reuse Epoch's sources, and 280 cells (9.7%) are crosswalk-classified as independent (149 on GPQA diamond; 39 citing aggregator relays alone). An internal third-pass audit of 50 pairs found 0 errors (below 5.8% at 95% confidence). **Figure 7** shows Epoch's 90% intervals cover 87.5% of 520 crosswalk-independent EEE reports (7 with Pareto-k above 0.7) and 96.4% agreement across 418 matched non-Epoch pairs, yet toggling off GPQA diamond (382 reports at 91.4%; 411 of 418 pairs) lowers non-GPQA coverage to 76.8% (106 of 138).
 
 <figure class="figure eci-fig tex2jax_ignore mathjax_ignore" id="eee-transfer">
 <div class="eci-fig-head">
@@ -403,7 +403,7 @@ Provenance sets strict bounds on this check. Fully `2,191` cells retain Epoch va
 </tbody>
 </table>
 </div>
-<p class="table-note">Of 688 EEE cells, 210 reuse Epoch citations and 280 are crosswalk-independent (149 GPQA diamond; 39 aggregator relays only). Third-pass audit of 50 pairs found 0 errors (&lt; 5.8% at 95% confidence).</p>
+<p class="table-note">688 EEE cells: 210 reuse Epoch citations; 280 crosswalk-independent (149 GPQA diamond, 39 aggregator relays). Third-pass 50-pair audit: 0 errors (&lt; 5.8% at 95% confidence).</p>
 </div>
 
 <div class="callout tex2jax_ignore mathjax_ignore">
@@ -412,7 +412,7 @@ Provenance sets strict bounds on this check. Fully `2,191` cells retain Epoch va
 
 ## What this means, and a blueprint for an open index
 
-**Treat ECI as a tier-level frontier summary, not a precision ruler for narrow gaps or sub-100 models.** Epoch's documentation is candid about weak-model prior sensitivity, yet two public framings go further than the data support (filterable in Table 4): published coverage and PIT diagnostics cannot detect correlated errors across benchmarks, and both scale linearity and score stability weaken sharply below ECI 100, where developer-reported scores also cluster (463 cells across 13 tests, mean ECI `95.7` vs. `146–154` elsewhere).[^sbc] None of this proves a published score or rank wrong.
+**Treat ECI as a tier-level frontier summary, not a precision ruler for tight gaps or sub-100 models.** Epoch notes weak-model prior sensitivity, yet two public framings outrun our checks (Table 4): published coverage and PIT diagnostics cannot detect correlated errors, and both linearity and stability fade below ECI 100, where developer-reported scores cluster (463 cells across 13 tests, mean ECI 95.7 vs. 146 to 154 elsewhere).[^sbc] None of this proves any published score or rank wrong.
 
 <div class="eci-table-card tex2jax_ignore mathjax_ignore" id="claims-table">
 <div class="eci-table-head">
@@ -441,7 +441,7 @@ Provenance sets strict bounds on this check. Fully `2,191` cells retain Epoch va
 <p class="table-note">Quoted from Epoch ECI pages; measured on our 2026-11-13 snapshot (2,879 cells vs. Epoch's 2,810). Frontier = 20 models; below 100 = 42 models under Epoch's priors. None of this proves any published ECI score or ranking wrong.</p>
 </div>
 
-With OpenAI's perplexity chart and [Anthropic's call](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) for an aggregate post-training index raising the policy stakes, the six-card blueprint below summarises our **proposal, not yet built or tested**, for an open successor inside Every Eval Ever. Next, we aim to collect independent runs of benchmarks only Epoch scores and vet clinical and legal candidates (`MedQA` and `LegalBench`) currently absent from ECI.
+With OpenAI's chart and [Anthropic's call](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) for an aggregate post-training metric raising the stakes, the six-card blueprint below sets out our **proposal, not yet built or tested**, for an open index inside Every Eval Ever. Next, we need independent runs of Epoch-only benchmarks and vetting for Health and Law candidates (MedQA and LegalBench) absent from ECI.
 
 <div class="eci-blueprint tex2jax_ignore mathjax_ignore" aria-label="Six principles linking audit findings to the proposed Every Eval Ever index">
 <div class="eci-bcard">
@@ -597,12 +597,33 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
       var d = D.fig1;
       var mode = 'both';
       var lppl = 0.732;
+      root.innerHTML =
+        '<div class="eci-toolbar">' +
+          '<div class="eci-pill-group"><span class="eci-tlabel">Series</span>' +
+            [['both', 'Flagships + lowest/base'], ['flag', 'Flagships (7)'], ['min', 'Lowest/base (12)'], ['max', 'Highest/base (12)'], ['all', 'Compare all']].map(function (it) {
+              return '<button type="button" class="eci-pill' + (mode === it[0] ? ' active' : '') + '" data-mode="' + it[0] + '">' + it[1] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="eci-slider-wrap"><span class="eci-tlabel">Log-perplexity</span>' +
+            '<input type="range" class="eci-slider" id="fig1-lppl" min="0.700" max="0.820" step="0.002" value="0.732">' +
+            '<span class="eci-mono" id="fig1-lppl-val" style="font-size:12px;font-weight:600">0.732</span>' +
+            '<button type="button" class="eci-pill" id="fig1-reset">Reset 0.732</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="fig1-readout" class="eci-readout"></div>' +
+        '<div id="fig1-headroom" class="eci-headroom"></div>' +
+        '<div id="fig1-chart" class="chart-scroll"></div>';
       function headroomAt(eci) {
         var c = Math.max(160, Math.min(210, Math.round(eci)));
         return d.headroom[String(c)] || d.headroom['210'];
       }
       function render() {
-        var W = 720, H = 395, ml = 54, mr = 136, mt = 18, mb = 50;
+        root.querySelectorAll('button[data-mode]').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+        });
+        var valEl = document.getElementById('fig1-lppl-val');
+        if (valEl) valEl.textContent = lppl.toFixed(3);
+        var W = 720, H = 395, ml = 54, mr = 142, mt = 18, mb = 50;
         var X = function (v) { return ml + (v - 1.00) / (0.695 - 1.00) * (W - ml - mr); };
         var Y = function (v) { return H - mb - (v - 100) / (215 - 100) * (H - mt - mb); };
         var fitF = d.fits.flagships;
@@ -632,7 +653,9 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
         svg.push('<text class="lab2" x="' + (xl - 6).toFixed(1) + '" y="' + (H - mb - 6) + '" text-anchor="end">slider: ' + lppl.toFixed(3) + '</text>');
         function drawFit(cls, fit) {
           svg.push('<line class="' + cls + '" x1="' + X(fit.xmax).toFixed(1) + '" x2="' + X(fit.xmin).toFixed(1) + '" y1="' + Y(fit.a + fit.b * fit.xmax).toFixed(1) + '" y2="' + Y(fit.a + fit.b * fit.xmin).toFixed(1) + '"/>');
-          svg.push('<line class="' + cls + ' proj" x1="' + X(fit.xmin).toFixed(1) + '" x2="' + xl.toFixed(1) + '" y1="' + Y(fit.a + fit.b * fit.xmin).toFixed(1) + '" y2="' + Y(fit.a + fit.b * lppl).toFixed(1) + '"/>');
+          if (lppl < fit.xmin) {
+            svg.push('<line class="' + cls + ' proj" x1="' + X(fit.xmin).toFixed(1) + '" x2="' + xl.toFixed(1) + '" y1="' + Y(fit.a + fit.b * fit.xmin).toFixed(1) + '" y2="' + Y(fit.a + fit.b * lppl).toFixed(1) + '"/>');
+          }
         }
         if (mode === 'min' || mode === 'both' || mode === 'all') drawFit('ln2', fitMin);
         if (mode === 'max' || mode === 'all') drawFit('ln3', fitMax);
@@ -659,7 +682,7 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
             svg.push('<g class="pt" tabindex="0" data-tip-title="' + esc(p.m) + '" data-tip-body="Base: ' + esc(p.b) + ' · Log-perp ' + p.l.toFixed(3) + ' · ECI ' + p.e.toFixed(2) + '"><path class="m3" d="M' + cx.toFixed(1) + ',' + (cy - 5).toFixed(1) + 'l5,9h-10z"/><circle class="hit" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="11"/></g>');
           });
           svg.push('<g class="pt" tabindex="0" data-tip-title="Highest/base projection" data-tip-body="At ' + lppl.toFixed(3) + ': ECI ' + pMax.toFixed(1) + ' (resid SD ' + fitMax.sd.toFixed(2) + ')"><circle class="m3 open" cx="' + xl.toFixed(1) + '" cy="' + Y(pMax).toFixed(1) + '" r="5"/><circle class="hit" cx="' + xl.toFixed(1) + '" cy="' + Y(pMax).toFixed(1) + '" r="11"/></g>');
-          svg.push('<text class="lab" x="' + (xl + 12).toFixed(1) + '" y="' + (Y(pMax) - (mode === 'all' ? 9 : 0)).toFixed(1) + '">' + pMax.toFixed(1) + ' (highest/base)</text>');
+          svg.push('<text class="lab" x="' + (xl + 12).toFixed(1) + '" y="' + (Y(pMax) - (mode === 'all' ? 10 : 0)).toFixed(1) + '">' + pMax.toFixed(1) + ' (highest/base)</text>');
         }
         if (mode === 'flag' || mode === 'both' || mode === 'all') {
           d.flagships.forEach(function (p) {
@@ -677,38 +700,30 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
         var activeSd = mode === 'min' ? fitMin.sd : (mode === 'max' ? fitMax.sd : fitF.sd);
         var pct90 = (hr[0] / 57 * 100).toFixed(0);
         var pct80 = (hr[1] / 57 * 100).toFixed(0);
-        root.innerHTML =
-          '<div class="eci-toolbar">' +
-            '<div class="eci-pill-group"><span class="eci-tlabel">Series</span>' +
-              [['both', 'Flagships + lowest/base'], ['flag', 'Flagships (7)'], ['min', 'Lowest/base (12)'], ['max', 'Highest/base (12)'], ['all', 'Compare all']].map(function (it) {
-                return '<button type="button" class="eci-pill' + (mode === it[0] ? ' active' : '') + '" data-mode="' + it[0] + '">' + it[1] + '</button>';
-              }).join('') +
-            '</div>' +
-            '<div class="eci-slider-wrap"><span class="eci-tlabel">Log-perplexity</span>' +
-              '<input type="range" class="eci-slider" id="fig1-lppl" min="0.700" max="0.820" step="0.002" value="' + lppl.toFixed(3) + '">' +
-              '<span class="eci-mono" style="font-size:12px;font-weight:600">' + lppl.toFixed(3) + '</span>' +
-              '<button type="button" class="eci-pill" id="fig1-reset">Reset 0.732</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="eci-readout">' +
+        var roEl = document.getElementById('fig1-readout');
+        var hrEl = document.getElementById('fig1-headroom');
+        var chEl = document.getElementById('fig1-chart');
+        if (roEl) {
+          roEl.innerHTML =
             '<div class="eci-stat"><span class="eci-stat-l">Projected ECI</span><span class="eci-stat-v">' + activeEci.toFixed(1) + '</span><span class="eci-stat-s">Resid SD ' + activeSd.toFixed(2) + ' pts</span></div>' +
             '<div class="eci-stat"><span class="eci-stat-l">Benchmarks &lt; 90%</span><span class="eci-stat-v">' + hr[0] + ' / 57</span><span class="eci-stat-s">' + (57 - hr[0]) + ' above 90% ceiling</span></div>' +
-            '<div class="eci-stat"><span class="eci-stat-l">Benchmarks &lt; 80%</span><span class="eci-stat-v">' + hr[1] + ' / 57</span><span class="eci-stat-s">' + hr[2] + ' remain below 50%</span></div>' +
-          '</div>' +
-          '<div class="eci-headroom">' +
+            '<div class="eci-stat"><span class="eci-stat-l">Benchmarks &lt; 80%</span><span class="eci-stat-v">' + hr[1] + ' / 57</span><span class="eci-stat-s">' + hr[2] + ' remain below 50%</span></div>';
+        }
+        if (hrEl) {
+          hrEl.innerHTML =
             '<div class="eci-hr-top"><span><strong>Benchmark headroom at ECI ' + activeEci.toFixed(0) + '</strong></span><span class="eci-mono">' + hr[0] + ' below 90% · ' + hr[1] + ' below 80%</span></div>' +
-            '<div class="eci-hr-track"><div class="eci-hr-lt90" style="width:' + pct90 + '%"></div><div class="eci-hr-lt80" style="width:' + pct80 + '%"></div></div>' +
-          '</div>' +
-          '<div class="chart-scroll">' + svg.join('') + '</div>';
-        root.querySelectorAll('button[data-mode]').forEach(function (b) {
-          b.addEventListener('click', function () { mode = b.getAttribute('data-mode'); render(); });
-        });
-        var sl = document.getElementById('fig1-lppl');
-        if (sl) sl.addEventListener('input', function () { lppl = parseFloat(sl.value); render(); });
-        var rs = document.getElementById('fig1-reset');
-        if (rs) rs.addEventListener('click', function () { lppl = 0.732; render(); });
+            '<div class="eci-hr-track"><div class="eci-hr-lt90" style="width:' + pct90 + '%"></div><div class="eci-hr-lt80" style="width:' + pct80 + '%"></div></div>';
+        }
+        if (chEl) chEl.innerHTML = svg.join('');
         wireTips(root);
       }
+      root.querySelectorAll('button[data-mode]').forEach(function (b) {
+        b.addEventListener('click', function () { mode = b.getAttribute('data-mode'); render(); });
+      });
+      var sl = document.getElementById('fig1-lppl');
+      if (sl) sl.addEventListener('input', function () { lppl = parseFloat(sl.value); render(); });
+      var rs = document.getElementById('fig1-reset');
+      if (rs) rs.addEventListener('click', function () { lppl = 0.732; if (sl) sl.value = '0.732'; render(); });
       render();
     })();
     /* ===== FIG 2: Multi-Model Residual Checks (F0, F2, G3, H1) ===== */
@@ -722,7 +737,7 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
       function render() {
         var mod = d.models[curModel];
         var keys = showAll7 ? d.order : ['T2', 'T1', 'T5', 'T3'];
-        var W = 720, ml = 186, mr = 112, mt = 14, rh = 56, H = mt + rh * keys.length + 46;
+        var W = 720, ml = 174, mr = 176, mt = 14, rh = 56, H = mt + rh * keys.length + 46;
         var allZ = [];
         keys.forEach(function (k) {
           allZ.push(mod.checks[k].z);
@@ -744,7 +759,7 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
           var c = mod.checks[k];
           var yc = mt + rh * idx + rh / 2;
           if (idx) svg.push('<line class="rowrule" x1="8" x2="' + (W - 8) + '" y1="' + (mt + rh * idx) + '" y2="' + (mt + rh * idx) + '"/>');
-          svg.push('<text class="lab" x="10" y="' + (yc + 4).toFixed(1) + '">' + esc(d.names[k]) + '</text>');
+          svg.push('<text class="lab" x="8" y="' + (yc + 4).toFixed(1) + '">' + esc(d.names[k]) + '</text>');
           c.z_reps.forEach(function (zv, j) {
             svg.push('<circle class="rep" cx="' + X(zv).toFixed(1) + '" cy="' + (yc + jitter(j) * 11).toFixed(1) + '" r="2.3"/>');
           });
@@ -755,10 +770,9 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
           svg.push('<g class="pt" tabindex="0" data-tip-title="' + esc(d.names[k]) + ' (' + curModel + ')" data-tip-body="' + tipBody + '">');
           svg.push('<circle cx="' + X(zo).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="6.2" style="fill:' + col + ';stroke:var(--bg);stroke-width:1.8"/>');
           svg.push('<circle class="hit" cx="' + X(zo).toFixed(1) + '" cy="' + yc.toFixed(1) + '" r="13"/></g>');
-          var lx = Math.max(X(zo) + 12, W - mr + 8);
-          var pillTxt = (fail ? 'FAIL ' : (c.p < 0.05 ? 'EDGE ' : 'PASS ')) + sgn(zo, 1) + ' SD (p=' + c.p.toFixed(4).replace(/0+$/, '').replace(/\.$/, '') + ')';
-          if (X(zo) < W - mr - 10) lx = X(zo) + 11;
-          svg.push('<text class="lab" x="' + Math.min(lx, W - mr + 4).toFixed(1) + '" y="' + (yc + 4).toFixed(1) + '" style="fill:' + col + '">' + pillTxt + '</text>');
+          var pStr = c.p.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+          var pillTxt = (fail ? 'FAIL ' : (c.p < 0.05 ? 'EDGE ' : 'PASS ')) + sgn(zo, 1) + ' SD · p=' + pStr;
+          svg.push('<text class="lab" x="' + (W - mr + 10) + '" y="' + (yc + 4).toFixed(1) + '" style="fill:' + col + '">' + pillTxt + '</text>');
         });
         svg.push('</svg>');
         root.innerHTML =
@@ -796,7 +810,7 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
       var curveIdx = 0;
       function renderClusters() {
         var list = d.topPairs.filter(function (p) { return clFilter === 'All' || p.cl === clFilter; }).slice(0, 12);
-        var W = 720, ml = 280, mr = 64, mt = 14, rh = 27, H = mt + rh * list.length + 38;
+        var W = 720, ml = 264, mr = 100, mt = 14, rh = 27, H = mt + rh * list.length + 38;
         var maxQ = Math.max(30, d.topPairs[0].q);
         var X = function (q) { return ml + Math.min(q, maxQ) / maxQ * (W - ml - mr); };
         var svg = ['<svg class="eci-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Top correlated benchmark pairs">'];
@@ -811,7 +825,7 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
         list.forEach(function (p, i) {
           var y = mt + i * rh;
           var label = (p.a.replace(/-v2-Private|2024-2025/g, '').trim() + ' x ' + p.b.replace(/-v2-Private|2024-2025/g, '').trim());
-          if (label.length > 42) label = label.slice(0, 40) + '...';
+          if (label.length > 38) label = label.slice(0, 36) + '...';
           var col = p.q > 25.06 ? 'var(--bad)' : 'var(--c1)';
           var bw = Math.max(3, X(p.q) - ml);
           svg.push('<g class="pt" tabindex="0" data-tip-title="' + esc(p.a + ' x ' + p.b) + '" data-tip-body="Cluster: ' + esc(p.cl) + ' · n=' + p.n + ' shared models · r=' + sgn(p.r, 3) + ' (rep mean ' + sgn(p.rNull, 3) + ') · q=' + p.q.toFixed(1) + '">');
@@ -855,7 +869,7 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
         var labs = ['All', 'Anthropic', 'OpenAI', 'Google DeepMind', 'Alibaba', 'Meta', 'Microsoft'];
         var list = d.cells.filter(function (c) { return labFilter === 'All' || c.org === labFilter; }).slice(0, 14);
         var W = 720, ml = 250, mr = 66, mt = 14, rh = 25, H = mt + rh * list.length + 38;
-        var X = function (v) { return ml + (v + 5) / 10 * (W - ml - mr); };
+        var X = function (v) { return ml + (v + 5.8) / 11.6 * (W - ml - mr); };
         var svg = ['<svg class="eci-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Developer by benchmark residual t-statistics">'];
         [-4, -2, 0, 2, 4].forEach(function (t) {
           svg.push('<line class="grid" x1="' + X(t).toFixed(1) + '" x2="' + X(t).toFixed(1) + '" y1="' + mt + '" y2="' + (H - 34) + '"/>');
@@ -948,7 +962,31 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
       var metric = 'pts';
       var tier = 'all';
       var query = '';
+      var armNames = { P8: 'Normal P8', P9: 'Hierarchical P9', PR: 'Reference PR', P7: 'Noise control P7' };
+      root.innerHTML =
+        '<div class="eci-toolbar">' +
+          '<div class="eci-pill-group"><span class="eci-tlabel">Prior</span>' +
+            [['both', 'P8 + P9'], ['P8', 'Normal P8'], ['P9', 'Hierarchical P9'], ['PR', 'Reference PR'], ['P7', 'Noise P7']].map(function (it) {
+              return '<button type="button" class="eci-pill' + (arm === it[0] ? ' active' : '') + '" data-arm="' + it[0] + '">' + it[1] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="eci-pill-group"><span class="eci-tlabel">Y-axis</span>' +
+            '<button type="button" class="eci-pill active" data-met="pts">ECI pts</button>' +
+            '<button type="button" class="eci-pill" data-met="rel">Share of 90% width</button>' +
+          '</div>' +
+          '<div class="eci-pill-group">' +
+            [['all', 'All'], ['low', '<100'], ['front', 'Frontier']].map(function (it) {
+              return '<button type="button" class="eci-pill' + (tier === it[0] ? ' active' : '') + '" data-tr="' + it[0] + '">' + it[1] + '</button>';
+            }).join('') +
+            '<input type="search" id="fig4-q" class="eci-input" placeholder="Search 254 models..." value="">' +
+          '</div>' +
+        '</div>' +
+        '<div id="fig4-status" class="eci-duel-bar"></div>' +
+        '<div id="fig4-chart" class="chart-scroll"></div>';
       function render() {
+        root.querySelectorAll('button[data-arm]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-arm') === arm); });
+        root.querySelectorAll('button[data-met]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-met') === metric); });
+        root.querySelectorAll('button[data-tr]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tr') === tier); });
         var W = 740, H = 370, mt = 28, mb = 48, l0 = 54, l1 = 478, r0 = 548, r1 = 724;
         var yMax = metric === 'pts' ? 32 : 0.78;
         var yMin = metric === 'pts' ? -6 : 0;
@@ -1013,42 +1051,18 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
         svg.push('</svg>');
         var activeArmKey = arm === 'both' ? 'P9' : arm;
         var stA = d.arms[activeArmKey];
-        var srchNote = q ? (matched.length ? matched.slice(0, 2).map(function (m) { var idx = d.models.indexOf(m); return esc(m.m) + ': ' + sgn(stA.shift[idx], 2) + ' pts'; }).join(' · ') : 'No model matched') : ('Peak shift: ' + stA.argmax + ' (' + sgn(stA.max_abs, 2) + ') · Frontier max: ' + stA.front_max.toFixed(2) + ' · Models >0.25W: ' + stA.s2_all + '/254');
-        root.innerHTML =
-          '<div class="eci-toolbar">' +
-            '<div class="eci-pill-group"><span class="eci-tlabel">Prior</span>' +
-              [['both', 'P8 + P9'], ['P8', 'Normal P8'], ['P9', 'Hierarchical P9'], ['PR', 'Reference PR'], ['P7', 'Noise P7']].map(function (it) {
-                return '<button type="button" class="eci-pill' + (arm === it[0] ? ' active' : '') + '" data-arm="' + it[0] + '">' + it[1] + '</button>';
-              }).join('') +
-            '</div>' +
-            '<div class="eci-pill-group"><span class="eci-tlabel">Y-axis</span>' +
-              '<button type="button" class="eci-pill' + (metric === 'pts' ? ' active' : '') + '" data-met="pts">ECI pts</button>' +
-              '<button type="button" class="eci-pill' + (metric === 'rel' ? ' active' : '') + '" data-met="rel">Share of 90% width</button>' +
-            '</div>' +
-            '<div class="eci-pill-group">' +
-              [['all', 'All'], ['low', '<100'], ['front', 'Frontier']].map(function (it) {
-                return '<button type="button" class="eci-pill' + (tier === it[0] ? ' active' : '') + '" data-tr="' + it[0] + '">' + it[1] + '</button>';
-              }).join('') +
-              '<input type="search" id="fig4-q" class="eci-input" placeholder="Search 254 models..." value="' + esc(query) + '">' +
-            '</div>' +
-          '</div>' +
-          '<div class="eci-duel-bar">' + srchNote + '</div>' +
-          '<div class="chart-scroll">' + svg.join('') + '</div>';
-        root.querySelectorAll('button[data-arm]').forEach(function (b) { b.addEventListener('click', function () { arm = b.getAttribute('data-arm'); render(); }); });
-        root.querySelectorAll('button[data-met]').forEach(function (b) { b.addEventListener('click', function () { metric = b.getAttribute('data-met'); render(); }); });
-        root.querySelectorAll('button[data-tr]').forEach(function (b) { b.addEventListener('click', function () { tier = b.getAttribute('data-tr'); render(); }); });
-        var inp = document.getElementById('fig4-q');
-        if (inp) {
-          inp.addEventListener('input', function () {
-            var pos = inp.selectionStart;
-            query = inp.value;
-            render();
-            var nxt = document.getElementById('fig4-q');
-            if (nxt) { nxt.focus(); try { nxt.setSelectionRange(pos, pos); } catch (e) {} }
-          });
-        }
+        var srchNote = q ? (matched.length ? matched.slice(0, 2).map(function (m) { var idx = d.models.indexOf(m); return esc(m.m) + ' (' + activeArmKey + '): ' + sgn(stA.shift[idx], 2) + ' pts'; }).join(' · ') : 'No model matched') : ('<strong>' + armNames[activeArmKey] + ':</strong> peak shift ' + stA.argmax + ' (' + sgn(stA.max_abs, 2) + ') · Frontier max ' + stA.front_max.toFixed(2) + ' · Models >0.25W: ' + stA.s2_all + '/254');
+        var stEl = document.getElementById('fig4-status');
+        var chEl = document.getElementById('fig4-chart');
+        if (stEl) stEl.innerHTML = srchNote;
+        if (chEl) chEl.innerHTML = svg.join('');
         wireTips(root);
       }
+      root.querySelectorAll('button[data-arm]').forEach(function (b) { b.addEventListener('click', function () { arm = b.getAttribute('data-arm'); render(); }); });
+      root.querySelectorAll('button[data-met]').forEach(function (b) { b.addEventListener('click', function () { metric = b.getAttribute('data-met'); render(); }); });
+      root.querySelectorAll('button[data-tr]').forEach(function (b) { b.addEventListener('click', function () { tier = b.getAttribute('data-tr'); render(); }); });
+      var inp = document.getElementById('fig4-q');
+      if (inp) inp.addEventListener('input', function () { query = inp.value; render(); });
       render();
     })();
     /* ===== FIG 5: Frontier Tiers & 10x10 Pairwise Heatmap ===== */
@@ -1141,7 +1155,7 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
         if (mode === 'random') {
           var list = d.random;
           var H = mt + rh * list.length + 34;
-          var X = function (v) { return ml + (v + 18) / 36 * (W - ml - mr); };
+          var X = function (v) { return ml + (v + 21) / 42 * (W - ml - mr); };
           svg.push('<svg class="eci-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="20 random 20-percent benchmark drops">');
           [-15, -10, -5, 0, 5, 10, 15].forEach(function (t) {
             svg.push('<line class="grid" x1="' + X(t).toFixed(1) + '" x2="' + X(t).toFixed(1) + '" y1="' + mt + '" y2="' + (H - 30) + '"/>');
@@ -1221,7 +1235,7 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
       function render() {
         var list = d.benches.filter(function (r) { return !exclGpqa || r.b !== 'GPQA diamond'; });
         list = list.slice().sort(function (a, b) { return sortBy === 'cov' ? (b.cov - a.cov || b.n - a.n) : (b.n - a.n); });
-        var W = 720, ml = 236, mr = 92, mt = 14, rh = 21, H = mt + rh * list.length + 34;
+        var W = 720, ml = 236, mr = 92, mt = 22, rh = 21, H = mt + rh * list.length + 34;
         var X = function (v) { return ml + v / 100 * (W - ml - mr); };
         var svg = ['<svg class="eci-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Every Eval Ever 90-percent predictive coverage by benchmark">'];
         [0, 25, 50, 75, 90, 100].forEach(function (t) {
@@ -1229,6 +1243,8 @@ We are building this in the open under Eval Cards. Critiques, family groupings a
           svg.push('<text class="tick" x="' + X(t).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + t + '%</text>');
         });
         svg.push('<line class="refd" x1="' + X(80).toFixed(1) + '" x2="' + X(80).toFixed(1) + '" y1="' + mt + '" y2="' + (H - 30) + '"/>');
+        svg.push('<text class="lab2" x="' + (X(80) - 4).toFixed(1) + '" y="14" text-anchor="end">80% bar</text>');
+        svg.push('<text class="lab2" x="' + (X(90) + 4).toFixed(1) + '" y="14">90% nom.</text>');
         list.forEach(function (r, i) {
           var y = mt + i * rh;
           var col = r.cov >= 80 ? 'var(--ok)' : (r.cov >= 65 ? 'var(--warn)' : 'var(--bad)');
