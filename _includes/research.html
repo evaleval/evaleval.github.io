@@ -1,0 +1,21 @@
+{% if include.expanded %}{% assign heading = "h2" %}{% else %}{% assign heading = "h3" %}{% endif %}
+{% assign studies = site.projects | where: "research", true | sort: "order" %}
+<div class="{% if include.expanded %}research-list{% else %}research-grid{% endif %}">
+  {% for study in studies %}
+    <article class="study">
+      <img src="{{ '/assets/img/mascots/' | append: study.illustration | append: '.svg' | relative_url }}" alt="" width="112" height="96">
+      <div>
+        <{{ heading }}>
+          <a href="{{ study.url | relative_url }}">{{ study.title }} {% include arrow.html %}</a>
+        </{{ heading }}>
+        <p>{{ study.summary }}</p>
+        {% if include.expanded %}
+          <div class="study-links">
+            <a href="{{ study.paper_url }}">Read paper {% include arrow.html %}</a>
+            <a href="{{ study.resource_url }}">{{ study.resource_label }} {% include arrow.html %}</a>
+          </div>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

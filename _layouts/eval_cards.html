@@ -24,19 +24,9 @@
     <!-- Pinterest -->
     <meta name="pinterest-rich-pin" content="true">
 
-    <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+    {% include favicon.html %}
 
-    <!-- Set theme before paint to avoid flash -->
-    <script>
-        (function() {
-            var saved = localStorage.getItem('theme');
-            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved === 'dark' || (!saved && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
-
+    {% include theme.html %}
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -53,32 +43,9 @@
         }
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap');
 
-        /* ============================================================
-           EvalEval Coalition — Design Tokens
-           Source: EvalEval Design System (colors_and_type.css)
-           ============================================================ */
         :root {
-            /* surfaces — warm off-white stack */
-            --bg:           #ffffff;
-            --bg-warm:      #faf9f6;
-            --bg-subtle:    #f5f4f1;
-            --bg-surface:   #eeece8;
-            /* foreground — warm near-black, never pure black */
-            --fg:           #1a1916;
-            --fg-muted:     #5c5a55;
-            --fg-subtle:    #9c9a95;
-            /* borders — 1px hairlines */
-            --border:        #e8e6e1;
-            --border-strong: #c8c6c0;
-            /* accent — the one brand color (sky blue) */
-            --accent:       #5bacd1;
-            --accent-hover: #4a9bb8;
-            --accent-fg:    #ffffff;
-            /* chrome */
-            --nav-bg:      rgba(255, 255, 254, 0.95);
-            --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.07);
             /* type */
             --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -92,20 +59,6 @@
             --r-alert: #c25b4e;   /* findings — muted red */
         }
         [data-theme="dark"] {
-            --bg:            #111110;
-            --bg-warm:       #141412;
-            --bg-subtle:     #1a1916;
-            --bg-surface:    #252420;
-            --fg:            #f0ede8;
-            --fg-muted:      #a09d97;
-            --fg-subtle:     #5c5a55;
-            --border:        #2e2c28;
-            --border-strong: #484540;
-            --accent:        #7dc3e0;
-            --accent-hover:  #9dd3ec;
-            --accent-fg:     #111110;
-            --nav-bg:        rgba(17, 17, 16, 0.96);
-            --shadow-card:   0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.5);
             --r-repro: #7dc3e0;
             --r-comp:  #ab9bca;
             --r-prov:  #7cbf9e;
@@ -133,27 +86,6 @@
             font-weight: 400;
         }
 
-        /* nav underline animation */
-        .nav-link { position: relative; color: var(--fg); font-weight: 500; transition: color .2s ease; }
-        .nav-link::after {
-            content: ''; position: absolute; left: 0; bottom: -4px;
-            width: 0; height: 1.5px; background: var(--accent); transition: width .3s ease;
-        }
-        .nav-link:hover::after { width: 100%; }
-        .nav-link:hover { color: var(--accent); }
-
-        /* buttons — solid fg that turns brand-blue on hover (signature interaction) */
-        .btn-solid {
-            background: var(--fg); color: var(--bg); border: 1.5px solid var(--fg);
-            transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-        }
-        .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-        .btn-ghost {
-            background: transparent; color: var(--fg); border: 1.5px solid var(--border-strong);
-            transition: background-color .2s ease;
-        }
-        .btn-ghost:hover { background: var(--bg-surface); }
-
         /* feature / record cards — border-only, shadow appears on hover */
         .feat {
             border: 1px solid var(--border); background: var(--bg);
@@ -180,26 +112,6 @@
             background: var(--bg); border: 1px solid var(--border);
             box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 18px 50px -20px rgba(0,0,0,.22);
         }
-
-        /* theme toggle */
-        .theme-toggle {
-            width: 34px; height: 34px; border-radius: 50%;
-            border: 1.5px solid var(--border); background: var(--bg); color: var(--fg-muted);
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: all .2s ease;
-        }
-        .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-        .theme-toggle .icon-sun { display: none; }
-        [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
-        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-
-        /* footer logo + socials */
-        .eee-footer-logo svg { height: 44px; width: auto; display: block; }
-        .social-link {
-            border: 1px solid var(--border-strong); color: var(--fg-muted);
-            transition: all .2s ease;
-        }
-        .social-link:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
         /* contributor panel stays a light matte so logos read in dark mode */
         [data-theme="dark"] #contributors .matte {
@@ -250,79 +162,33 @@
         .embed-tab:hover { color: var(--fg); background: var(--bg-surface); }
         .embed-tab.active { color: var(--bg); background: var(--fg); border-color: var(--fg); }
     </style>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body class="antialiased">
 
-    <!-- ===================== NAV ===================== -->
-    <header class="fixed top-0 inset-x-0 z-50">
-        <div class="border-b" style="background: var(--nav-bg); border-color: var(--border); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-16">
-                    <div class="flex items-center gap-2.5">
-                        <a href="{{ '/' | relative_url }}" class="hover:opacity-80 transition-opacity">
-                            <img src="{{ '/assets/img/logo-square.png' | relative_url }}" alt="EvalEval" class="w-8 h-8 rounded-md object-cover">
-                        </a>
-                        <a href="#" class="font-bold text-sm sm:text-xl tracking-tight whitespace-nowrap hover:opacity-80 transition-opacity" style="color: var(--fg);">Evaluation Cards</a>
-                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-xs font-mono" style="background: var(--bg-surface); color: var(--fg-muted);">beta</span>
-                    </div>
-                    <nav class="flex items-center gap-5 sm:gap-7 text-sm">
-                        <a href="#why" class="nav-link hidden md:inline">Why</a>
-                        <a href="#anatomy" class="nav-link hidden md:inline">Anatomy</a>
-                        <a href="#explore" class="nav-link hidden lg:inline">Explore</a>
-                        <a href="#findings" class="nav-link hidden lg:inline">Findings</a>
-                        <a href="https://arxiv.org/abs/2606.09809" target="_blank" rel="noopener" class="nav-link hidden md:inline-flex items-center gap-1.5">
-                            <i class="fas fa-file-lines"></i> Paper
-                        </a>
-                        <a href="https://eval.cards/" target="_blank" rel="noopener" class="flex items-center gap-2 text-sm font-medium px-3 py-1.5 sm:px-4 sm:py-2 btn-solid" style="border-radius: 6px; font-family: var(--font-mono);">
-                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                            <span class="hidden sm:inline">Launch App</span>
-                        </a>
-                        <button onclick="eeeToggleTheme()" class="theme-toggle" aria-label="Toggle dark mode">
-                            <svg class="icon-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                            <svg class="icon-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                        </button>
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </header>
+    {% include navigation.html %}
+    <nav class="wrap project-bar" aria-label="Evaluation Cards">
+      <a href="{{ '/research/' | relative_url }}" class="back-link">{% include arrow.html %} All research</a>
+      <a href="#why">Why</a>
+      <a href="#anatomy">Anatomy</a>
+      <a href="#explore">Explore</a>
+      <a href="#findings">Findings</a>
+      <a class="hidden md:inline" href="{{ page.paper_url }}">Paper</a>
+      <a class="hidden md:inline" href="{{ page.resource_url }}">Launch app ↗</a>
+    </nav>
 
     <!-- ===================== HERO ===================== -->
-    <section class="pt-28 pb-16 sm:pt-36 sm:pb-20 px-4 sm:px-6 lg:px-8" style="background: var(--bg-warm);">
-        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <section class="pt-10 pb-16 sm:pt-16 sm:pb-20" style="background: var(--bg-warm);">
+        <div class="wrap grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
-            <!-- left: copy -->
-            <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-6" style="background: var(--bg); border: 1px solid var(--border);">
-                    <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
-                    <span class="kicker" style="color: var(--fg-muted);">Infrastructure @ EvalEval · Now in Beta</span>
+            <div class="project-intro">
+                <h1>A card for<br><span>every evaluation.</span></h1>
+                <p>Evaluation Cards brings each score together with the model, benchmark, and settings behind it. See who reported a result, how complete the record is, and whether you can reproduce it or compare it with another run.</p>
+                <div class="actions">
+                    <a href="{{ page.resource_url }}" class="action primary">Explore Evaluation Cards <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+                    <a href="{% post_url 2026-06-09-evaluation-cards-launch %}" class="action">Launch announcement {% include arrow.html %}</a>
                 </div>
-
-                <h1 class="font-bold tracking-tight mb-6" style="font-size: clamp(2.4rem, 5.5vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--fg);">
-                    A card for<br class="hidden sm:block">
-                    <span style="border-bottom: 4px solid var(--accent);">every evaluation.</span>
-                </h1>
-
-                <p class="text-lg mb-8 leading-relaxed" style="color: var(--fg-muted); max-width: 32rem;">
-                    A <strong style="color: var(--fg); font-weight: 600;">live interpretive layer</strong> over AI evaluation reporting. Evaluation Cards composes run data, benchmark metadata, and model metadata into one canonical record — and surfaces <strong style="color: var(--fg); font-weight: 600;">reproducibility, completeness, provenance, and comparability</strong> across the whole ecosystem.
-                </p>
-
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="https://eval.cards/" target="_blank" rel="noopener" class="px-6 py-3 btn-solid font-semibold text-sm inline-flex items-center justify-center gap-2" style="font-family: var(--font-mono);">
-                        Explore Evaluation Cards
-                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                    </a>
-                    <a href="{{ '/infrastructure/2026/06/09/evaluation-cards-launch/' | relative_url }}" class="px-6 py-3 btn-ghost font-semibold text-sm inline-flex items-center justify-center gap-2" style="font-family: var(--font-mono);">
-                        Launch Announcement
-                        <i data-lucide="megaphone" class="w-4 h-4"></i>
-                    </a>
-                </div>
-
-                <div class="mt-6">
-                    <a href="https://arxiv.org/abs/2606.09809" target="_blank" rel="noopener" class="text-sm font-medium inline-flex items-center gap-1.5" style="color: var(--accent);">
-                        <i data-lucide="file-text" class="w-4 h-4"></i> Read the full paper (arXiv:2606.09809)
-                    </a>
-                </div>
+                <a class="paper-link" href="{{ page.paper_url }}">Read the paper (arXiv:{{ page.paper_arxiv }}) ↗</a>
             </div>
 
             <!-- right: a LIVE evaluation embed, framed as the signature card -->
@@ -514,7 +380,7 @@
                     <div class="well mb-4" style="width: 40px; height: 40px;"><i data-lucide="play" class="w-5 h-5"></i></div>
                     <h3 class="text-lg font-bold mb-2" style="color: var(--fg);">Run Data</h3>
                     <p style="color: var(--fg-muted); font-size: 14px; line-height: 1.65;">
-                        Who ran the eval, on what model, with what generation settings — sourced from <a href="{{ '/projects/every-eval-ever/' | relative_url }}" style="color: var(--accent);" class="underline underline-offset-2">Every Eval Ever (EEE)</a>, the Coalition's standardized schema and community repository for eval run data.
+                        Who ran the eval, on what model, with what generation settings — sourced from <a href="{{ '/research/every-eval-ever/' | relative_url }}" style="color: var(--accent);" class="underline underline-offset-2">Every Eval Ever (EEE)</a>, the Coalition's standardized schema and community repository for eval run data.
                     </p>
                 </div>
                 <div class="feat p-8" style="border-radius: 4px;">
@@ -786,62 +652,11 @@
 
     {% include cite.html %}
 
-    <!-- ===================== FOOTER ===================== -->
-    <footer class="py-12 px-8" style="border-top: 1px solid var(--border); background: var(--bg);">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:grid md:grid-cols-3 items-center text-center">
-          <div class="mb-6 md:mb-0 md:text-left">
-            <a href="{{ '/' | relative_url }}" class="inline-block eee-footer-logo" style="color: var(--fg);">
-              {% include logo-svg.html %}
-            </a>
-          </div>
-          <div class="mb-6 md:mb-0">
-            <div class="font-mono text-sm tracking-wider" style="color: var(--fg-muted);">© 2026 | EvalEval Coalition</div>
-          </div>
-          <div class="flex justify-center md:justify-end space-x-3">
-            <a href="https://x.com/evaluatingevals" class="social-link w-8 h-8 rounded-full flex items-center justify-center">
-                <i class="fa-brands fa-x-twitter text-xs"></i>
-            </a>
-            <a href="https://github.com/evaleval/" class="social-link w-8 h-8 rounded-full flex items-center justify-center">
-                <i class="fab fa-github text-xs"></i>
-            </a>
-            <a href="https://www.linkedin.com/company/evaluating-evaluations/" class="social-link w-8 h-8 rounded-full flex items-center justify-center">
-                <i class="fab fa-linkedin-in text-xs"></i>
-            </a>
-            <a href="https://bsky.app/profile/eval-eval.bsky.social" class="social-link w-8 h-8 rounded-full flex items-center justify-center">
-                <i class="fa-brands fa-bluesky text-xs"></i>
-            </a>
-            <a href="https://huggingface.co/evaleval" class="social-link w-8 h-8 rounded-full flex items-center justify-center group">
-                <img src="{{ '/assets/img/icon/hf-logo-pirate.svg' | relative_url }}" alt="Hugging Face" class="w-4 h-4 group-hover:invert transition duration-300" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-
+    {% include footer.html %}
     <script>
-        function eeeToggleTheme() {
-            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            var next = isDark ? 'light' : 'dark';
-            if (next === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); }
-            else { document.documentElement.removeAttribute('data-theme'); }
-            localStorage.setItem('theme', next);
-        }
-
         // Initialize Lucide icons (guarded — a failed CDN load must not
         // abort the rest of this script and kill the tab/accordion handlers)
         if (window.lucide) { try { lucide.createIcons(); } catch (e) {} }
-
-        // Smooth scroll for in-page anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-            anchor.addEventListener('click', function (e) {
-                var target = this.getAttribute('href');
-                if (target.length > 1) {
-                    var el = document.querySelector(target);
-                    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
-                }
-            });
-        });
 
         // Anatomy: accordion (one open at a time) explaining the four signals
         (function () {
@@ -875,6 +690,6 @@
             });
         })();
     </script>
-{% include evalcards-embed-theme.html %}
+    {% include script.html %}
 </body>
 </html>

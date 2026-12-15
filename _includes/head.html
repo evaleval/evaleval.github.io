@@ -21,71 +21,20 @@
     {% seo %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include theme.html %}
     <script src="https://cdn.tailwindcss.com"></script>
+    {% if page.layout == "post" or page.layout == "event" %}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/core-js/3.37.1/minified.js" integrity="sha512-U4FQp6xhb4Td3Upi3FYbsjmR7dMyU7a5W6ldSm5XXdFvL9m2eLOiSvOwUM24gjRjPNCQK+v8tHnTSu8DGuTk0w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    {% endif %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+    {% include favicon.html %}
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;600;700&display=swap');
-
-        /* ===== DESIGN TOKENS ===== */
-        :root {
-            /* Warm off-white base, inspired by high-quality academic/research sites */
-            --bg: #ffffff;
-            --bg-warm: #faf9f6;       /* hero, contact — slightly warm off-white */
-            --bg-subtle: #f5f4f1;     /* alternate sections */
-            --bg-surface: #eeece8;    /* tags, icon backgrounds */
-            --fg: #1a1916;            /* near-black with warm undertone */
-            --fg-muted: #5c5a55;      /* secondary text */
-            --fg-subtle: #9c9a95;     /* labels, timestamps */
-            --border: #e8e6e1;        /* subtle warm borders */
-            --border-strong: #c8c6c0; /* more visible borders */
-            --accent: #5bacd1;        /* keep original accent — it works */
-            --accent-hover: #4a9bb8;
-            --accent-fg: #ffffff;
-            --nav-bg: rgba(255, 255, 254, 0.95);
-            --shadow-card: 0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.07);
-        }
-
-        [data-theme="dark"] {
-            --bg: #111110;
-            --bg-warm: #141412;
-            --bg-subtle: #1a1916;
-            --bg-surface: #252420;
-            --fg: #f0ede8;
-            --fg-muted: #a09d97;
-            --fg-subtle: #5c5a55;
-            --border: #2e2c28;
-            --border-strong: #484540;
-            --accent: #7dc3e0;        /* slightly lighter for dark bg legibility */
-            --accent-hover: #9dd3ec;
-            --accent-fg: #111110;
-            --nav-bg: rgba(17, 17, 16, 0.96);
-            --shadow-card: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.5);
-        }
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap');
 
         /* ===== BASE ===== */
-        *, *::before, *::after {
-            transition: background-color var(--transition), border-color var(--transition), color var(--transition);
-        }
-
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--fg);
             overflow-x: hidden;
-        }
-
-        html {
-            /* h-16 (4rem) + optional notch inset — matches .site-header-bar */
-            scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px) + 6px);
-            scroll-behavior: smooth;
-        }
-
-        /* Fullscreen nav overlay — avoid scroll chaining on iOS; fixed inset covers viewport once header has no backdrop-filter */
-        .mobile-menu-overlay {
-            overscroll-behavior: contain;
         }
 
         /* ===== GLOBAL HEADING + BODY COLOR ===== */
@@ -93,10 +42,6 @@
         h1, h2, h3, h4, h5, h6 {
             color: var(--fg);
         }
-        p, li, td, th, span:not(.fn-badge):not(.post-tag):not(.section-label):not(.ui-pill) {
-            color: inherit;
-        }
-
         /* ===== DARK MODE TAILWIND OVERRIDES ===== */
         [data-theme="dark"] .bg-white      { background-color: var(--bg) !important; }
         [data-theme="dark"] .bg-gray-50    { background-color: var(--bg-subtle) !important; }
@@ -140,67 +85,6 @@
         /* ===== TYPOGRAPHY ===== */
         .mono {
             font-family: 'IBM Plex Mono', monospace;
-        }
-
-        .hero-title {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-            font-weight: 700;
-        }
-
-        /* ===== NAVIGATION ===== */
-        .nav-link {
-            position: relative;
-            color: var(--fg);
-            transition: color var(--transition);
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 1.5px;
-            bottom: -3px;
-            left: 0;
-            background-color: var(--accent);
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after,
-        .nav-link.active::after {
-            width: 100%;
-        }
-
-        .nav-link:hover {
-            color: var(--accent);
-        }
-
-        /* ===== CARDS ===== */
-        .project-card, .event-card {
-            transition: box-shadow 0.25s ease, border-color 0.25s ease;
-            border: 1px solid var(--border);
-            background-color: var(--bg);
-        }
-
-        .project-card:hover, .event-card:hover {
-            box-shadow: var(--shadow-card);
-            border-color: var(--border-strong);
-        }
-
-        /* ===== BLOG CARDS ===== */
-        .post-card {
-            transition: all 0.25s ease;
-            border: 1px solid var(--border);
-            background-color: var(--bg);
-            padding-bottom: 0;
-            margin-bottom: 0;
-        }
-
-        .post-card:hover {
-            box-shadow: var(--shadow-card);
-            border-color: var(--border-strong);
-            transform: translateY(-2px);
         }
 
         /* ===== BLOG LAYOUT ===== */
@@ -557,34 +441,6 @@
             border-left-color: var(--accent);
         }
 
-        /* ===== DARK MODE TOGGLE ===== */
-        .theme-toggle {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1.5px solid var(--border);
-            background: var(--bg);
-            color: var(--fg-muted);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.25s ease;
-            flex-shrink: 0;
-        }
-
-        .theme-toggle:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .theme-toggle .icon-moon { display: block; }
-        .theme-toggle .icon-sun  { display: none; }
-
-        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-        [data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
-
-
         /* ===== ACCESSIBILITY ===== */
         .prose a:focus,
         .footnote-ref:focus {
@@ -626,11 +482,6 @@
             filter: grayscale(1) invert(1) opacity(0.75);
         }
 
-        /* Site banner: keep colors but dim slightly */
-        [data-theme="dark"] img.site-banner-img {
-            filter: brightness(0.82) saturate(0.9);
-        }
-
         /* Team/person photos: gentle dim, no invert */
         [data-theme="dark"] img.team-photo {
             filter: brightness(0.85) contrast(1.05);
@@ -657,4 +508,5 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>

@@ -1,85 +1,58 @@
-<!-- Team Section -->
-<section id="home" class="min-h-screen flex items-center justify-center px-8 pt-20 pb-20" style="background-color: var(--bg-warm);">
-    <div class="max-w-4xl mx-auto">
-        <div class="mb-8">
-            <span class="mono text-xs tracking-widest uppercase" style="color: var(--fg-subtle);">Research Community</span>
-            <h1 class="hero-title font-bold my-4" style="color: var(--fg);">EvalEval <span style="border-bottom: 2.5px solid var(--fg);">Coalition</span></h1>
-        </div>
-        <div class="space-y-6 mt-16 text-base leading-relaxed" style="color: var(--fg);">
-            <p><strong>We're a coalition on evaluating evaluations (EvalEval)!</strong></p>
-            <p>
-                The flawed state of evaluations, lack of consensus for documenting evaluation applicability and utility, and disparate coverage of broader impact categories hinder adoption, scientific research, and policy analysis of generative AI systems. Coalition members are working collectively to improve the state of evaluations.
-            </p>
-            <p>
-                The Coalition brings together researchers and practitioners working on the methodology, infrastructure, and public understanding of AI evaluation, including the assessment of social impact. We pursue this through collaborative projects, shared infrastructure, publications, events, and engagement with policy and standards processes.
-            </p>
-            <p>
-                Our NeurIPS 2024 <strong>"Evaluating Evaluations"</strong> workshop kicked off the latest workstreams, highlighting tiny paper submissions that provoked and advanced the state of evaluations. Our original framework for establishing categories of social impact is now published as a chapter in the <em>Oxford Handbook on Generative AI</em> and we hope it will guide standards for Broader Impact analyses. We've previously hosted a series of workshops to hone the framework.
-            </p>
-            <p>
-                Since then, the Coalition has grown its work across research, infrastructure, and community. We have co-hosted several workshops, including <strong>Evaluating AI in Practice</strong> (2025) and the <strong>ACL 2026 Workshop on Evaluating Evaluations</strong>, and published at leading AI conferences including NeurIPS and ICML.      
-            </p>
-            <p>
-                This cross‑sector and interdisciplinary coalition is governed by its <a href="{{ '/assets/docs/evaleval-bylaws-2026-09.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" class="underline">bylaws</a> (effective October 2026) and led by a Steering Committee and Chairs, with individual projects run by Project Leads.
-            </p>
-            <p>
-                Members take part in an <strong>individual capacity</strong>, <em>and participation does not imply endorsement by their institutions.</em>
-            </p>
-        </div>
+<main class="about">
+  <header class="wrap page-content page-heading">
+    <img src="{{ '/assets/img/mascots/benchmaxxing.svg' | relative_url }}" alt="" width="144" height="93">
+    <h1>About the <span>coalition</span></h1>
+    <p>EvalEval brings researchers and practitioners together to study how AI evaluations work and what they tell us about the social impact of AI.</p>
+    <div class="actions">
+      <a href="#team" class="action primary">Meet the team {% include arrow.html %}</a>
+      <a href="#contact" class="action">Join us {% include arrow.html %}</a>
     </div>
-</section>
+  </header>
 
-<section class="max-w-4xl mx-auto px-8 pt-16 pb-24 space-y-14" style="background-color: var(--bg);">
-  <div>
-    <h2 class="text-2xl font-bold mb-8 text-center" style="color: var(--fg);">Steering Committee</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+  <div class="wrap about-story">
+    <section>
+      <h2>What we do</h2>
+      <p>What does a benchmark score tell us about a model? How well does a test capture the ways AI affects different communities?</p>
+      <p>We tackle these questions through <a href="{{ '/research/' | relative_url }}">collaborative research</a>, open tools, and <a href="{{ '/events/' | relative_url }}">workshops</a>. Our members also contribute to policy discussions and standards for AI evaluation.</p>
+    </section>
+    <section>
+      <h2>Our history</h2>
+      <p>Our early workshops led to a framework for studying social impact, now published in the <em>Oxford Handbook on Generative AI</em>.</p>
+      <p>Our NeurIPS 2024 workshop launched our current research. We’ve since published at NeurIPS and ICML and co-hosted Evaluating AI in Practice in 2025 and an ACL workshop in 2026.</p>
+    </section>
+  </div>
+
+  <section class="wrap about-team" id="team">
+    <h2>Steering Committee</h2>
+    <p>The Steering Committee and Chairs guide the coalition under our <a href="{{ '/assets/docs/evaleval-bylaws-2026-09.pdf' | relative_url }}">bylaws</a>, effective October 2026. Project leads coordinate individual research efforts.</p>
+    <div class="people steering">
       {% assign steering = site.data.team | where_exp: "m", "m.affiliations contains 'steering'" %}
       {% for member in steering %}
         {% include team-card.html member=member %}
       {% endfor %}
     </div>
-  </div>
 
-  <div>
-    <h2 class="text-2xl font-bold mb-8 text-center" style="color: var(--fg);">Chairs</h2>
-    {% comment %}
-      Areas of responsibility from Bylaws §6; a chair's `role` must match one exactly.
-      Each area is as wide as its cards (on the same 4-column grid as the Steering Committee),
-      and areas flow into shared rows, largest first so that smaller areas pair up.
-    {% endcomment %}
-    {% assign chair_areas = "Research Chair|Strategy and Community Engagement Chair|Partnerships Chair|Social Media and Public Relations Chair|Fundraising Chair|Coordination Chair" | split: "|" %}
+    <h2>Chairs</h2>
+    {% comment %}The groups follow the areas of responsibility in §6 of the bylaws.{% endcomment %}
+    {% assign chair_areas = "Research Chair|Strategy and Community Engagement Chair|Partnerships Chair|Fundraising Chair|Coordination Chair|Social Media and Public Relations Chair" | split: "|" %}
     {% assign chairs = site.data.team | where_exp: "m", "m.affiliations contains 'chair'" %}
-    <div class="flex flex-wrap justify-center items-end gap-x-6 gap-y-10">
-      {% for size in (1..chairs.size) reversed %}
-        {% for area in chair_areas %}
-          {% assign area_chairs = chairs | where: "role", area %}
-          {% if area_chairs.size == size %}
-            {% assign cols = size | at_most: 4 %}
-            <div class="chair-area" style="--cols: {{ cols }};">
-              <h3 class="mono text-xs tracking-widest uppercase text-center mb-5" style="color: var(--fg-subtle);">{% if size > 1 %}{{ area }}s{% else %}{{ area }}{% endif %}</h3>
-              <div class="flex flex-wrap justify-center gap-6">
-                {% for member in area_chairs %}
-                  <div class="chair-slot">
-                    {% include team-card.html member=member %}
-                  </div>
-                {% endfor %}
-              </div>
+    <div class="chair-groups">
+      {% for area in chair_areas %}
+        {% assign area_chairs = chairs | where: "role", area %}
+        {% if area_chairs.size > 0 %}
+          <section class="chair-area" style="--members: {{ area_chairs.size }};">
+            <h3>{{ area | remove: " Chair" }}</h3>
+            <div class="people">
+              {% for member in area_chairs %}
+                {% include team-card.html member=member %}
+              {% endfor %}
             </div>
-          {% endif %}
-        {% endfor %}
+          </section>
+        {% endif %}
       {% endfor %}
     </div>
-  </div>
-</section>
+    <p class="membership-note">Members participate in an individual capacity. Participation does not imply endorsement by their institutions.</p>
+  </section>
 
-<style>
-  .chair-area, .chair-slot { width: 100%; }
-  @media (min-width: 640px) {
-    .chair-slot { width: calc(50% - 0.75rem); }
-  }
-  @media (min-width: 1024px) {
-    /* --cols cards of width (25% - 1.125rem) plus the 1.5rem gaps between them */
-    .chair-area { width: calc(var(--cols) * (25% - 1.125rem) + (var(--cols) - 1) * 1.5rem); }
-    .chair-slot { width: calc((100% - (var(--cols) - 1) * 1.5rem) / var(--cols)); }
-  }
-</style>
+  {% include joinus.html %}
+</main>

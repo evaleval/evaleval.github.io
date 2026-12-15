@@ -24,7 +24,8 @@
     <!-- Pinterest -->
     <meta name="pinterest-rich-pin" content="true">
 
-    <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+    {% include favicon.html %}
+    {% include theme.html %}
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -50,7 +51,7 @@
         }
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap');
         .mono {
             font-family: 'IBM Plex Mono', monospace;
         }
@@ -74,46 +75,9 @@
             background: #1a1a1a;
         }
 
-        /* ===== DESIGN TOKENS ===== */
-        :root {
-            --bg: #ffffff;
-            --bg-subtle: #f5f4f1;
-            --bg-surface: #eeece8;
-            --fg: #1a1916;
-            --fg-muted: #5c5a55;
-            --fg-subtle: #9c9a95;
-            --border: #e8e6e1;
-            --border-strong: #c8c6c0;
-            --accent: #3b82f6;
-            --nav-bg: rgba(255, 255, 255, 0.85);
-        }
-        [data-theme="dark"] {
-            --bg: #111110;
-            --bg-subtle: #1a1916;
-            --bg-surface: #252420;
-            --fg: #f0ede8;
-            --fg-muted: #a09d97;
-            --fg-subtle: #5c5a55;
-            --border: #2e2c28;
-            --border-strong: #484540;
-            --accent: #60a5fa;
-            --nav-bg: rgba(17, 17, 16, 0.92);
-        }
-
         /* ===== DARK MODE OVERRIDES ===== */
         [data-theme="dark"] body { background-color: var(--bg); color: var(--fg); }
 
-        /* Nav */
-        [data-theme="dark"] nav {
-            background-color: var(--nav-bg) !important;
-            border-color: var(--border) !important;
-        }
-        [data-theme="dark"] nav a { color: var(--fg); }
-        [data-theme="dark"] nav a.bg-black {
-            background-color: var(--bg-surface) !important;
-            color: var(--fg) !important;
-            border: 1px solid var(--border);
-        }
         [data-theme="dark"] a.bg-gray-100,
         [data-theme="dark"] span.bg-gray-100 {
             background-color: var(--bg-surface) !important;
@@ -132,7 +96,6 @@
         [data-theme="dark"] .text-gray-900 { color: var(--fg) !important; }
         [data-theme="dark"] h1, [data-theme="dark"] h2,
         [data-theme="dark"] h3, [data-theme="dark"] h4 { color: var(--fg); }
-        [data-theme="dark"] .bg-clip-text { background-image: linear-gradient(to right, var(--fg), var(--fg-muted), var(--fg)) !important; }
 
         /* Light sections */
         [data-theme="dark"] section.bg-white { background-color: var(--bg) !important; }
@@ -191,25 +154,11 @@
         }
 
         /* Footer */
-        [data-theme="dark"] footer.bg-white {
-            background-color: var(--bg) !important;
-            border-color: var(--border) !important;
-        }
-        [data-theme="dark"] footer a {
-            border-color: var(--border) !important;
-            color: var(--fg-muted) !important;
-        }
-        [data-theme="dark"] footer a:hover {
-            background-color: var(--fg) !important;
-            color: var(--bg) !important;
-            border-color: var(--fg) !important;
-        }
         [data-theme="dark"] img[alt="Hugging Face Logo"] {
             filter: grayscale(1) invert(1) opacity(0.7);
         }
 
         /* Footer logo sizing */
-        .eee-footer-logo svg { height: 44px; width: auto; display: block; }
 
         /* Partner logos section — light panel in dark mode so logos stay readable */
         [data-theme="dark"] #partners {
@@ -219,126 +168,28 @@
         /* Keep text dark inside the light panel */
         [data-theme="dark"] #partners .text-gray-900 { color: #1a1916 !important; }
         [data-theme="dark"] #partners .text-gray-500 { color: #5c5a55 !important; }
-
-
-        /* Hero buttons — remove white shadow glow in dark mode */
-        [data-theme="dark"] .shadow-gray-200,
-        [data-theme="dark"] .shadow-gray-100,
-        [data-theme="dark"] a.shadow-lg { box-shadow: none !important; }
-
-        /* Explore Schema button — add white border so it's visible on dark bg */
-        [data-theme="dark"] a[href="#schema"] {
-            border: 1px solid rgba(255, 255, 255, 0.35) !important;
-        }
-
-        /* Theme toggle button */
-        .eee-theme-toggle {
-            width: 32px; height: 32px;
-            border: 1px solid currentColor;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; opacity: 0.6;
-            transition: opacity 0.2s;
-            background: none;
-        }
-        .eee-theme-toggle:hover { opacity: 1; }
-        .eee-theme-toggle .icon-sun { display: none; }
-        .eee-theme-toggle .icon-moon { display: block; }
-        [data-theme="dark"] .eee-theme-toggle .icon-sun { display: block; }
-        [data-theme="dark"] .eee-theme-toggle .icon-moon { display: none; }
     </style>
-    <script>
-        (function() {
-            var saved = localStorage.getItem('theme');
-            var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved === 'dark' || (!saved && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
-    </script>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
-<body class="bg-white text-brand-black antialiased font-sans selection:bg-black selection:text-white">
+<body class="antialiased">
 
-    <!-- Navigation -->
-    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Left side -->
-                <div class="flex items-center gap-2">
-                    <a href="{{ '/' | relative_url }}" class="hover:opacity-80 transition-opacity">
-                        <img src="{{ '/assets/img/logo-square.png' | relative_url }}" alt="EvalEval Logo" class="w-8 h-8 rounded-lg">
-                    </a>
-                    <a href="#" class="font-bold text-sm sm:text-xl tracking-tight whitespace-nowrap hover:opacity-80 transition-opacity">Every Eval Ever</a>
-                    <a href="https://github.com/evaleval/every_eval_ever/releases/tag/v0.3.0" target="_blank" class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-gray-100 text-xs font-mono text-gray-600 hover:bg-gray-200 transition-colors">v0.3.0</a>
-                </div>
-
-                <!-- Right side -->
-                <div class="flex items-center gap-3 sm:gap-6">
-                    {% if page.paper_url %}
-                    <a href="{{ page.paper_url }}" target="_blank" rel="noopener" class="flex items-center gap-2 text-sm font-medium hover:text-gray-600 transition-colors">
-                        <i class="fas fa-file-lines"></i>
-                        <span class="hidden sm:inline">Paper</span>
-                    </a>
-                    {% endif %}
-
-                    <a href="https://huggingface.co/datasets/evaleval/EEE_datastore" target="_blank" class="flex items-center gap-2 text-sm font-medium hover:text-gray-600 transition-colors group">
-                        <img src="{{ '/assets/img/icon/hf-logo-pirate.svg' | relative_url }}" alt="Hugging Face Logo" class="w-6 h-6 opacity-80 group-hover:opacity-100">
-                        <span class="hidden sm:inline">Dataset</span>
-                    </a>
-
-                    <a href="https://github.com/evaleval/every_eval_ever" target="_blank" class="flex items-center gap-2 text-sm font-medium bg-black text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg hover:bg-gray-800 transition-colors">
-                        <i class="fab fa-github"></i>
-                        <span class="hidden sm:inline">GitHub</span>
-                    </a>
-
-                    <button onclick="eeeToggleTheme()" class="eee-theme-toggle" aria-label="Toggle theme">
-                        <svg class="icon-moon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
-                        <svg class="icon-sun w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke-linecap="round" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                    </button>
-                </div>
-            </div>
-        </div>
+    {% include navigation.html %}
+    <nav class="wrap project-bar" aria-label="Every Eval Ever">
+      <a href="{{ '/research/' | relative_url }}" class="back-link">{% include arrow.html %} All research</a>
+      <a href="https://github.com/evaleval/every_eval_ever/releases/tag/v0.3.0">v0.3.0</a>
+      <a href="{{ page.paper_url }}">Paper</a>
+      <a href="{{ page.resource_url }}">Dataset</a>
+      <a href="https://github.com/evaleval/every_eval_ever">GitHub ↗</a>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="pt-24 pb-16 sm:pt-32 sm:pb-20 px-4">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gray-50 border border-gray-200 mb-6">
-                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                <span class="text-xs font-medium text-gray-600 uppercase tracking-wide">Infrastructure @EvalEval</span>
-            </div>
-            
-            <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
-                One schema for <br class="hidden sm:block" />
-                <span class="bg-clip-text text-transparent bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900">Every Eval Ever.</span>
-            </h1>
-            
-            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-                A <strong>unified, open data format</strong> and <strong>public dataset</strong> for AI evaluation results. 
-                We are collecting all evaluation results in a standardized schema to enable rigorous research and broader impact.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="#schema" class="w-full sm:w-auto px-8 py-3.5 bg-black text-white rounded-lg font-medium hover:bg-gray-800 transition-all flex items-center justify-center gap-2 shadow-lg shadow-gray-200">
-                    Explore Schema
-                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
-                </a>
-
-                <a href="https://evalevalai.com/infrastructure/2026/02/17/everyevalever-launch/" target="_blank" class="w-full sm:w-auto px-8 py-3.5 bg-white text-black border border-gray-200 rounded-lg font-medium hover:bg-gray-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-gray-100">
-                    Launch Announcement
-                    <i data-lucide="external-link" class="w-4 h-4"></i>
-                </a>
-            </div>
-
-            {% if page.paper_url %}
-            <div class="mt-6">
-                <a href="{{ page.paper_url }}" target="_blank" rel="noopener" class="text-sm font-medium inline-flex items-center gap-1.5" style="color: var(--accent);">
-                    <i data-lucide="file-text" class="w-4 h-4"></i>
-                    Read the full paper{% if page.paper_arxiv %} (arXiv:{{ page.paper_arxiv }}){% endif %}
-                </a>
-            </div>
-            {% endif %}
+    <section class="wrap project-intro centered">
+        <h1>One schema for<br><span>Every Eval Ever.</span></h1>
+        <p>Every Eval Ever (EEE) is an open format and public dataset for AI evaluation results. It records how each evaluation ran so researchers can compare results across models and reproduce them.</p>
+        <div class="actions">
+            <a href="#schema" class="action primary">Explore schema <i data-lucide="arrow-down" class="w-4 h-4"></i></a>
+            <a href="{% post_url 2026-02-17-everyevalever-launch %}" class="action">Launch announcement {% include arrow.html %}</a>
         </div>
+        <a class="paper-link" href="{{ page.paper_url }}">Read the paper (arXiv:{{ page.paper_arxiv }}) ↗</a>
     </section>
 
     <!-- Partners & Feedback Section -->
@@ -947,7 +798,7 @@
         </section>
 
     <!-- Contributor Guide Section -->
-    <section class="py-20 bg-gray-50 border-b border-gray-100">
+    <section class="py-20 bg-gray-50 border-b border-gray-100" style="overflow-wrap: anywhere;">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-3xl font-bold mb-4">Contributor Guide</h2>
@@ -963,7 +814,7 @@
                         <i data-lucide="folder-tree" class="w-5 h-5"></i>
                         Repository Structure
                     </h3>
-                    <div class="bg-white p-6 rounded-xl border border-gray-200 font-mono text-sm text-gray-600 mb-6">
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 font-mono text-sm text-gray-600 mb-6 overflow-x-auto">
                         data/<br>
                         └── <span class="font-bold text-blue-700">{benchmark_name}</span>/<br>
                         &nbsp;&nbsp;&nbsp;&nbsp;└── <span class="font-bold text-blue-700">{developer_name}</span>/<br>
@@ -1075,63 +926,10 @@
 
     {% include cite.html %}
 
-    <!-- Footer -->
-    <footer class="py-12 px-8 border-t border-gray-200 bg-white">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:grid md:grid-cols-3 items-center text-center">
-          <div class="mb-6 md:mb-0 md:text-left">
-            <a href="{{ '/' | relative_url }}" class="inline-block eee-footer-logo" style="color: var(--fg);">
-              {% include logo-svg.html %}
-            </a>
-          </div>
-          <div class="mb-6 md:mb-0">
-            <div class="mono text-sm tracking-wider text-gray-600">© 2026 | EvalEval Coalition</div>
-          </div>
-          <div class="flex justify-center md:justify-end space-x-4">
-            <a href="https://x.com/evaluatingevals" class="w-8 h-8 border border-gray-300 rounded-full flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all duration-300">
-                <i class="fa-brands fa-x-twitter text-xs"></i>
-            </a>
-            <a href="https://github.com/evaleval/" class="w-8 h-8 border border-gray-300 rounded-full flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all duration-300">
-                <i class="fab fa-github text-xs"></i>
-            </a>
-            <a href="https://www.linkedin.com/company/evaluating-evaluations/" class="w-8 h-8 border border-gray-300 rounded-full flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all duration-300">
-                <i class="fab fa-linkedin-in text-xs"></i>
-            </a>
-            <a href="https://bsky.app/profile/eval-eval.bsky.social" class="w-8 h-8 border border-gray-300 rounded-full flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all duration-300">
-                <i class="fa-brands fa-bluesky text-xs"></i>
-            </a>
-            <a href="https://huggingface.co/evaleval" 
-                class="w-8 h-8 border border-gray-300 rounded-full flex items-center justify-center hover:bg-black hover:border-black transition-all duration-300 group">
-                <img src="{{ '/assets/img/icon/hf-logo-pirate.svg' | relative_url }}" alt="Hugging Face" class="w-4 h-4 group-hover:invert transition duration-300" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </footer>
-
+    {% include footer.html %}
+    {% include script.html %}
     <script>
-        function eeeToggleTheme() {
-            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            var next = isDark ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-    <script>
-        // Initialize Icons
-        lucide.createIcons();
-
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
-    <script>
+        window.lucide?.createIcons();
         document.addEventListener('DOMContentLoaded', () => {
             const items = document.querySelectorAll('.annotation-item');
             const codeSections = document.querySelectorAll('.code-section');

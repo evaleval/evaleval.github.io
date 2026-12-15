@@ -1,8 +1,13 @@
 ---
 layout: every_eval_ever
 title: "Every Eval Ever"
+permalink: /research/every-eval-ever/
+research: true
+illustration: every-eval-ever
+summary: Report and reuse evaluation results with a common schema and an open dataset.
+resource_url: https://huggingface.co/datasets/evaleval/EEE_datastore
+resource_label: Browse dataset
 order: 2
-exclude_from_collection: false
 status: active
 category: Infrastructure
 team: "Jan Batzner, Leshem Choshen, Avijit Ghosh"
