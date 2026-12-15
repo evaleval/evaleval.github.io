@@ -5,7 +5,7 @@ team: Avijit Ghosh, Irene Solaiman, Zeerak Talat, Yacine Jernite
 status: active
 order: 4
 category: Organization
-event_date: December 15, 2024
+event_date: 2024-12-15
 location: Vancouver
 host: EvalEval
 custom_url: "/2024workshop/" 

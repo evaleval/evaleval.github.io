@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="study-page">
+  <a class="back-link" href="{{ '/research/' | relative_url }}">{% include arrow.html %} All research</a>
+  <header class="page-heading">
+    <img src="{{ '/assets/img/mascots/' | append: page.illustration | append: '.svg' | relative_url }}" alt="">
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.description }}</p>
+    {% if page.team %}<p class="study-leads">Project leads · {{ page.team }}</p>{% endif %}
+    <div class="actions">
+      <a class="action primary" href="{{ page.paper_url }}">Read paper {% include arrow.html %}</a>
+      <a class="action" href="{{ page.resource_url }}">{{ page.resource_label }} {% include arrow.html %}</a>
+    </div>
+  </header>
+  <div class="prose">{{ content }}</div>
+  {% include cite.html %}
+</article>

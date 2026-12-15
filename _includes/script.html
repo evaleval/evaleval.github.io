@@ -1,78 +1,54 @@
 <script>
-// ===== DARK MODE =====
-(function() {
-    const saved = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (saved === 'dark' || (!saved && prefersDark)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-    }
-})();
-
-function toggleTheme() {
-    const html = document.documentElement;
-    const isDark = html.getAttribute('data-theme') === 'dark';
-    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    localStorage.setItem('theme', isDark ? 'light' : 'dark');
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-    // Attach theme toggle listeners
-    ['theme-toggle', 'theme-toggle-mobile'].forEach(function(id) {
-        const btn = document.getElementById(id);
-        if (btn) btn.addEventListener('click', toggleTheme);
+(() => {
+    const theme = document.querySelector('#theme-toggle');
+    const root = document.documentElement;
+    theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    theme.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+        try { localStorage.setItem('theme', root.dataset.theme); } catch {}
     });
 
-    // Smooth scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
+    const mobile = document.querySelector('#menu-toggle');
+    const research = document.querySelector('.research-nav button');
+    const submenu = document.querySelector('#research-menu');
+    const header = document.querySelector('.site-header');
+
+    function setResearch(open) {
+        research.setAttribute('aria-expanded', open);
+        submenu.hidden = !open;
+    }
+    function setMobile(open) {
+        mobile.setAttribute('aria-expanded', open);
+        setResearch(open);
+    }
+    mobile.addEventListener('click', () => setMobile(mobile.getAttribute('aria-expanded') !== 'true'));
+    research.addEventListener('click', () => setResearch(submenu.hidden));
+    function closeOutside(event) {
+        if (!header.contains(event.target) || event.target.closest('a')) setMobile(false);
+        else if (!event.target.closest('.research-nav, #menu-toggle')) setResearch(false);
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', event => {
+        if (!header.contains(event.target)) setMobile(false);
+        else if (!event.target.closest('.research-nav') && mobile.getAttribute('aria-expanded') !== 'true') setResearch(false);
     });
-
-    // Hamburger menu toggle (body scroll lock + a11y — overlay is viewport-fixed only if no backdrop-filter ancestor)
-    const toggleBtn = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const closeBtn = document.getElementById('menu-close');
-
-    function setMobileMenuOpen(open) {
-        if (!mobileMenu) return;
-        mobileMenu.classList.toggle('hidden', !open);
-        document.body.style.overflow = open ? 'hidden' : '';
-        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-
-    if (toggleBtn && mobileMenu) {
-        toggleBtn.addEventListener('click', function () {
-            setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
-        });
-    }
-
-    if (closeBtn && mobileMenu) {
-        closeBtn.addEventListener('click', function () {
-            setMobileMenuOpen(false);
-        });
-    }
-
-    if (mobileMenu) {
-        mobileMenu.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () {
-                setMobileMenuOpen(false);
-            });
-        });
-    }
-
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) {
-            setMobileMenuOpen(false);
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (mobile.getAttribute('aria-expanded') === 'true') {
+            setMobile(false);
+            mobile.focus();
+        } else if (!submenu.hidden) {
+            setResearch(false);
+            research.focus();
         }
     });
+    matchMedia('(max-width: 760px)').addEventListener('change', () => setMobile(false));
+})();
 
+document.addEventListener('DOMContentLoaded', function () {
     // MathJax typeset (if used)
-    if (typeof MathJax !== 'undefined') {
+    if (window.MathJax?.typesetPromise) {
         MathJax.typesetPromise();
     }
 

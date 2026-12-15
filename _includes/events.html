@@ -1,87 +1,36 @@
-<!-- Events Section -->
-<section id="events" class="py-24 px-8" style="background-color: var(--bg);">
-  <div class="max-w-7xl mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16">
-      <div>
-        <span class="mono text-xs tracking-widest uppercase mb-2 block" style="color: var(--fg-subtle);">Community</span>
-        <h2 class="text-3xl md:text-4xl font-bold" style="color: var(--fg);">Upcoming Events</h2>
-      </div>
-      <div class="mono text-xs tracking-widest uppercase mt-3 md:mt-0" style="color: var(--fg-subtle);">Workshops · Meetups · More</div>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {% assign current_timestamp = site.time | date: "%s" %}
-      {% assign ordered_events = site.events | where: "status", "active" | where_exp: "item", "item.order" | sort: 'order' %}
-      {% assign unordered_events = site.events | where: "status", "active" | where_exp: "item", "item.order == nil" | sort: 'title' %}
-      {% assign all_events = ordered_events | concat: unordered_events %}
-
-      {% assign future_events = "" | split: "" %}
-      {% for event in all_events %}
-        {% if event.event_date %}
-          {% assign event_timestamp = event.event_date | date: "%s" %}
-          {% if event_timestamp >= current_timestamp %}
-            {% assign future_events = future_events | push: event %}
-          {% endif %}
-        {% endif %}
-      {% endfor %}
-
-      {% if include.show_all %}
-        {% assign events_to_show = future_events %}
-      {% else %}
-        {% assign events_to_show = future_events | slice: 0, 3 %}
-      {% endif %}
-
-      {% for event in events_to_show %}
-      <div class="project-card p-7">
-        <h3 class="text-lg font-bold mb-5 leading-snug" style="color: var(--fg);">{{ event.title }}</h3>
-
-        <div class="space-y-2 mb-5">
-          <div class="flex items-center gap-2.5 text-sm" style="color: var(--fg-muted);">
-            <i class="fas fa-calendar-alt w-4 text-center" style="color: var(--accent); font-size: 0.75rem;"></i>
-            <span>{{ event.event_date | date: "%B %-d, %Y" }}</span>
-          </div>
-          <div class="flex items-center gap-2.5 text-sm" style="color: var(--fg-muted);">
-            <i class="fas fa-map-marker-alt w-4 text-center" style="color: var(--accent); font-size: 0.75rem;"></i>
-            <span>{{ event.location }}</span>
-          </div>
-          <div class="flex items-center gap-2.5 text-sm" style="color: var(--fg-muted);">
-            <i class="fas fa-users w-4 text-center" style="color: var(--accent); font-size: 0.75rem;"></i>
-            <span>{{ event.host }}</span>
-          </div>
-        </div>
-
-        <p class="text-sm leading-relaxed mb-6" style="color: var(--fg-muted);">
-          {{ event.description | strip_html | truncate: 180 }}
-        </p>
-
-        <div class="flex items-center gap-4">
-          {% if event.rsvp_url and event.event_date %}
-            {% assign event_date = event.event_date | date: "%s" %}
-            {% assign current_date = site.time | date: "%s" %}
-            {% if current_date <= event_date %}
-              <a href="{{ event.rsvp_url }}" class="btn-primary px-4 py-2 mono text-xs font-semibold inline-flex items-center gap-1.5">
-                RSVP
-                <i class="fas fa-arrow-right text-xs"></i>
-              </a>
-            {% endif %}
-          {% endif %}
-          <a href="{% if event.custom_url %}{{ event.custom_url | relative_url }}{% else %}{{ event.url | relative_url }}{% endif %}" class="mono text-xs font-medium inline-flex items-center gap-1.5 hover:gap-2 transition-all" style="color: var(--accent);">
-            Learn more
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-          </a>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-
-    {% unless include.show_all %}
-    <div class="text-center mt-10">
-      <a href="{{ site.baseurl }}/events/"
-        class="btn-outline px-8 py-3 font-semibold text-sm mono inline-flex items-center gap-2">
-        View All Events
-        <i class="fas fa-arrow-right text-xs"></i>
-      </a>
-    </div>
-    {% endunless %}
+{% assign today = site.time | date: "%Y%m%d" %}
+{% assign events = site.events | where: "status", "active" | where_exp: "event", "event.exclude_from_collection != true" | sort: "event_date" %}
+{% assign upcoming = "" | split: "" %}
+{% assign past = "" | split: "" %}
+{% for event in events %}
+  {% assign day = event.event_date | date: "%Y%m%d" %}
+  {% if day >= today %}
+    {% assign upcoming = upcoming | push: event %}
+  {% else %}
+    {% assign past = past | unshift: event %}
+  {% endif %}
+{% endfor %}
+{% assign events = upcoming | concat: past %}
+{% unless include.show_all %}
+{% assign events = events | slice: 0, 3 %}
+<section class="wrap home-section" id="events">
+  <div class="section-heading">
+    <h2>Events</h2>
+    <a href="{{ '/events/' | relative_url }}">All events {% include arrow.html %}</a>
   </div>
-</section>
+{% endunless %}
+  <div class="event-list">
+    {% for event in events %}
+      {% assign day = event.event_date | date: "%Y%m%d" %}
+      <article>
+        <time datetime="{{ event.event_date | date: '%F' }}">{{ event.event_date | date: "%b %-d, %Y" }}</time>
+        <div>
+          <a href="{{ event.custom_url | default: event.url | relative_url }}" class="event-title">{{ event.title }} {% include arrow.html %}</a>
+          <p>{{ event.location }}{% if event.host %} · {{ event.host }}{% endif %}</p>
+          {% if include.show_all %}<p>{{ event.description | strip_html }}</p>{% endif %}
+          {% if day >= today and event.rsvp_url %}<a class="action primary" href="{{ event.rsvp_url }}">RSVP {% include arrow.html %}</a>{% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% unless include.show_all %}</section>{% endunless %}

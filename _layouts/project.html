@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<main class="max-w-3xl mx-auto px-4 py-12">
+<article class="max-w-3xl mx-auto px-4 py-12">
   <!-- Title -->
   <h1 class="text-3xl font-bold mb-4">{{ page.title }}</h1>
 
@@ -55,9 +55,9 @@ layout: default
 
   <!-- Back Button -->
   {% if page.collection %}
-    <a href="{{ '/' | append: page.collection | relative_url }}"
+    <a href="{% if page.collection == 'projects' %}{{ '/research/' | relative_url }}{% else %}{{ '/resources/' | relative_url }}{% endif %}"
        class="inline-block mt-10 px-4 py-2 text-gray-800 border border-gray-400 rounded transition hover:bg-gray-100">
-      ← Back to All {{ page.collection | capitalize }}
+      ← {% if page.collection == 'projects' %}All research{% else %}All resources{% endif %}
     </a>
   {% endif %}
-</main>
+</article>

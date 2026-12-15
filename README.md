@@ -22,8 +22,9 @@ Duplicate `_posts/2000-01-01-blog-template.md`, rename it, and update its front 
 To list the post, remove `published: false` or set `published: true`. A future-dated post stays unlisted until the first build on or after its publication date, using the same URL throughout.
 
 ### `_projects/`
-Lists current EvalEval projects.
-Clone and edit an existing project file to add a new one.
+The Research menu, homepage, and `/research/` list entries with `research: true` in ascending `order`. Copy `_projects/evaluation-prediction.md` for a new research page. Set its permalink, summary, illustration (the filename without `.svg` in `assets/img/mascots/`), paper and resource links, and citation.
+
+Older URLs in `projects/` redirect to the corresponding research pages, including links to specific sections. Other legacy pages remain accessible at their original URLs.
 
 ### `_resources/`
 Hosts resource templates (e.g., guides, tutorials).

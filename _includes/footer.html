@@ -1,19 +1,16 @@
-<!-- Join / contact — same id site-wide so #contact in the nav works on every page that includes this file -->
-{% include joinus.html %}
-
 <!-- Footer -->
-<footer class="py-12 px-8" style="border-top: 1px solid var(--border); background-color: var(--bg);">
-  <div class="max-w-7xl mx-auto">
+<footer class="py-8" style="border-top: 1px solid var(--border); background-color: var(--bg);">
+  <div class="wrap">
     <div class="flex flex-col md:grid md:grid-cols-3 items-center text-center">
       <div class="mb-6 md:mb-0 md:text-left">
-        <a href="/" class="inline-block" style="height: 44px;">
+        <a href="{{ '/' | relative_url }}" aria-label="EvalEval Coalition home" class="inline-block" style="height: 44px;">
           <div class="footer-logo-wrap" style="height: 44px; width: auto;">
             {% include logo-svg.html %}
           </div>
         </a>
       </div>
       <div class="mb-6 md:mb-0">
-        <div class="mono text-xs tracking-wider" style="color: var(--fg-subtle);">© 2026 EvalEval Coalition</div>
+        <div class="mono text-xs tracking-wider" style="color: var(--fg-subtle);">© {{ site.time | date: "%Y" }} EvalEval Coalition</div>
       </div>
       <div class="flex justify-center md:justify-end space-x-3">
         <a href="https://x.com/evaluatingevals" aria-label="X / Twitter" class="footer-icon w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200" style="border: 1px solid var(--border); color: var(--fg-muted);">

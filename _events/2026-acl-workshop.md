@@ -6,7 +6,7 @@ team: Mubashara Akhtar, Jan Batzner, Leshem Choshen, Avijit Ghosh, Usman Gohar, 
 status: active
 order: 1
 category: Organization
-event_date: 2026-7-04
+event_date: 2026-07-04
 location: San Diego (USA), Room Harbor A
 host: EvalEval
 description:  |
