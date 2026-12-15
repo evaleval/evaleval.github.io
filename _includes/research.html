@@ -2,11 +2,13 @@
 {% assign studies = site.projects | where: "research", true | sort: "order" %}
 <div class="{% if include.expanded %}research-list{% else %}research-grid{% endif %}">
   {% for study in studies %}
+    {% assign tile_url = study.url | relative_url %}
+    {% if study.tile_links_to_resource %}{% assign tile_url = study.resource_url %}{% endif %}
     <article class="study">
       <img src="{{ '/assets/img/mascots/' | append: study.illustration | append: '.svg' | relative_url }}" alt="" width="112" height="96">
       <div>
         <{{ heading }}>
-          <a href="{{ study.url | relative_url }}">{{ study.title }} {% include arrow.html %}</a>
+          <a href="{{ tile_url }}">{{ study.title }} {% include arrow.html %}</a>
         </{{ heading }}>
         <p>{{ study.summary }}</p>
         {% if include.expanded %}

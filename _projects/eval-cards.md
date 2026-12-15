@@ -6,6 +6,7 @@ research: true
 illustration: evalcards
 summary: Explore model scores alongside the methods, data, and settings behind them.
 resource_url: https://eval.cards/
+tile_links_to_resource: true
 resource_label: Explore cards
 order: 1
 team: "Wm. Matthew Kennedy, Anka Reuel, Jenny Chim, Avijit Ghosh"
