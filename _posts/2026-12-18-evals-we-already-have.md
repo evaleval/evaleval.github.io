@@ -98,10 +98,10 @@ description: "Every new model comes with a partial set of evaluations. A new pre
 /* Starting heights from the Space's own view list; the script below resizes
    each frame to the height the Space reports. */
 .eee-prediction-post .evaluation-figure--comparison iframe { height: 420px; }
-.eee-prediction-post .evaluation-figure--map iframe,
-.eee-prediction-post .evaluation-figure--bench-error iframe { height: 760px; }
-/* The leaderboard lists dozens of models; keep the frame short and let the
-   list scroll inside it. */
+.eee-prediction-post .evaluation-figure--map iframe { height: 760px; }
+/* The benchmark chart and the leaderboard list dozens of rows; keep their
+   frames short and let the rows scroll inside them. */
+.eee-prediction-post .evaluation-figure--bench-error iframe,
 .eee-prediction-post .evaluation-figure--leaderboard iframe { height: 760px; max-height: 760px; }
 
 .eee-prediction-post .evaluation-figure figcaption {
@@ -227,12 +227,12 @@ The Space uses five-fold cross-validation, holding out all of a model's scores o
 
 <figure class="evaluation-figure evaluation-figure--comparison">
   <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=comparison" loading="lazy" title="Mean prediction error, live from the EEE Score Prediction Space"></iframe>
-  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. "Our method" is the Space's default, "Ability only" is the ability term on its own, and "PKPS" follows the paper's formulation. "Our method" and "PKPS" use only scores for models without saved answers.</figcaption>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. "Our method" is the Space's default, "Ability" is the ability term on its own, and "PKPS" follows the paper's formulation. "Our method" and "PKPS" use only scores for models without saved answers.</figcaption>
 </figure>
 
 <figure class="evaluation-figure evaluation-figure--bench-error">
   <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=bench-error&amp;reference=mean" loading="lazy" title="Prediction error by benchmark, live from the EEE Score Prediction Space"></iframe>
-  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each row is a benchmark. The gray dot is the error from guessing the benchmark average, and the blue dot is the Space's error on hidden scores. Errors are in standard deviations of each benchmark's metric, so benchmarks on different scales can share an axis; hover over a row to see the error in points on 0-100 benchmarks. Use the menu to re-sort, or click a row to open that benchmark.</figcaption>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each row is a benchmark, with the error on hidden scores of five methods (left is better): guessing the benchmark average, the ability term on its own ("Ability"), the ability term plus LRMC ("LRMC"), PKPS as formulated in the paper, and the Space's default ("Our method"), which adds answer similarity to LRMC when saved answers are available. The percentage on the right compares "Our method" with the benchmark average. Errors are in standard deviations of each benchmark's metric, so benchmarks on different scales can share an axis; hover over a row to see the error in points on 0-100 benchmarks. Scroll within the chart, search for a benchmark, use the menu to re-sort, or click a row to open that benchmark.</figcaption>
 </figure>
 
 Each prediction has a 90% interval. About 90% of held-out scores fell inside, but the intervals are wide (about 18 points in either direction on a typical benchmark). Three other limitations:
