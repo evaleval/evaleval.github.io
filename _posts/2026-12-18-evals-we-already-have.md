@@ -220,19 +220,19 @@ The new [EEE Score Prediction Space](https://huggingface.co/spaces/evaleval/eee-
 
 <figure class="evaluation-figure evaluation-figure--map">
   <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=map" loading="lazy" title="Behavioral map and score gaps, live from the EEE Score Prediction Space"></iframe>
-  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each dot is a model with saved answers, placed so that models that answer alike sit close together, and colored by the suite of benchmarks its answers come from. Hover over a dot, search for a model, or click a group to filter. Below the map, pairs of models scored on the same task are grouped by PKPS distance (measured in the full embedding, not on the map), with their average score gap in standard deviations.</figcaption>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. The map places models with saved answers so that models that answer alike sit close together. The second chart checks whether models that answer alike also earn similar scores.</figcaption>
 </figure>
 
 The Space uses five-fold cross-validation, holding out all of a model's scores on a benchmark together. Its predictions have lower error than three alternatives: guessing the benchmark average, using the ability term on its own, and PKPS as formulated in the paper. Most of the improvement over the benchmark average comes from the ability term.
 
 <figure class="evaluation-figure evaluation-figure--comparison">
   <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=comparison" loading="lazy" title="Mean prediction error, live from the EEE Score Prediction Space"></iframe>
-  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. "Our method" is the Space's default, "Ability" is the ability term on its own, and "PKPS" follows the paper's formulation. "Our method" and "PKPS" use only scores for models without saved answers.</figcaption>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Mean error on hidden scores for the Space's default method and the alternatives described above. For models without saved answers, the Space's method and PKPS use scores alone.</figcaption>
 </figure>
 
 <figure class="evaluation-figure evaluation-figure--bench-error">
   <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=bench-error&amp;reference=mean" loading="lazy" title="Prediction error by benchmark, live from the EEE Score Prediction Space"></iframe>
-  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each row is a benchmark, with the error on hidden scores of five methods (left is better): guessing the benchmark average, the ability term on its own ("Ability"), the ability term plus LRMC ("LRMC"), PKPS as formulated in the paper, and the Space's default ("Our method"), which adds answer similarity to LRMC when saved answers are available. The percentage on the right compares "Our method" with the benchmark average. Errors are in standard deviations of each benchmark's metric, so benchmarks on different scales can share an axis; hover over a row to see the error in points on 0-100 benchmarks. Scroll within the chart, search for a benchmark, use the menu to re-sort, or click a row to open that benchmark.</figcaption>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Prediction error on hidden scores for each benchmark, compared with guessing the benchmark average. Look up a benchmark in the chart or in the full Space.</figcaption>
 </figure>
 
 Each prediction has a 90% interval. About 90% of held-out scores fell inside, but the intervals are wide (about 18 points in either direction on a typical benchmark). Three other limitations:
@@ -247,7 +247,7 @@ On the first leaderboard, one of the models was missing. Compare its prediction 
 
 <figure class="evaluation-figure evaluation-figure--leaderboard">
   <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=leaderboard&amp;bench=mmlu-pro" loading="lazy" title="Measured and predicted scores, live from the EEE Score Prediction Space"></iframe>
-  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each row is a model. An open blue circle with a shaded band is a predicted score and its 90% interval; models with a recorded score show that score instead. Click a predicted row to see what went into the prediction, or pick another benchmark.</figcaption>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Recorded and predicted scores on MMLU-Pro, with a 90% interval for each prediction. Open the Space to see other benchmarks.</figcaption>
 </figure>
 
 So is a prediction as good as a second measured score? Not quite. The Space doesn't report this, so we checked it ourselves on its data from December 2, 2026. On the 2,439 two-source cases where the Space has held-out predictions for both scores, the sources differed by 4.6 points on average (median 1.9), and the predictions missed by 6.2 (median 3.9). That holds when each benchmark is left out in turn, but not on every benchmark. If you can find another source for a score, use it first.
