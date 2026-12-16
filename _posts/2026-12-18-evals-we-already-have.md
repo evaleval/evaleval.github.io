@@ -6,7 +6,7 @@ published: false
 category: Research
 image: "/assets/img/blogs/eee-score-prediction-banner.webp"
 authors:
-  - name: "John Lalor"
+  - name: "John P. Lalor"
 tags:
   - "benchmarks"
   - "score prediction"
@@ -266,7 +266,7 @@ To conclude, let's return to that 2% number. Most of the uploads to EEE don't in
 <div class="citation-block">
 <span class="citation-label">BibTeX Citation · Blog Post</span>
 <pre><code>{% raw %}@misc{lalor2026evalswealreadyhave,
-  author       = {Lalor, John},
+  author       = {Lalor, John P.},
   title        = {What Can We Learn from the Evals We Already Have?},
   year         = {2026},
   month        = dec,
