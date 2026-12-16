@@ -1,0 +1,31 @@
+<figure class="prediction">
+  <div class="prediction-panel">
+    <div class="prediction-heading">
+      <strong>Mean absolute error</strong>
+      <span>Lower is better</span>
+    </div>
+    {% for suite in page.suites %}
+      <div class="prediction-suite">
+        <div class="prediction-name"><b>{{ suite.name }}</b> <span>{{ suite.models }} models</span></div>
+        {% for method in (1..2) %}
+          {% if method == 1 %}
+            {% assign label = 'Scores only' %}
+            {% assign error = suite.baseline %}
+          {% else %}
+            {% assign label = 'Scores + answers' %}
+            {% assign error = suite.ensemble %}
+          {% endif %}
+          <div class="prediction-row">
+            <span>{{ label }}</span>
+            <svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="120" height="10" fill="var(--bg-subtle)"/>
+              <rect width="{{ error | times: 1000 | round }}" height="10" fill="{% if method == 1 %}var(--fg-subtle){% else %}var(--blue){% endif %}"/>
+            </svg>
+            <b>{{ error }}</b>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <figcaption>Half of the model–task scores were hidden. <a href="https://arxiv.org/pdf/{{ page.paper_arxiv }}#page=2">Table 1</a></figcaption>
+</figure>

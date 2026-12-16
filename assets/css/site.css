@@ -329,9 +329,10 @@ button, a, .study, .post-preview :is(h2,h3) { transition: color var(--transition
 .study-page .page-heading img { float: right; width: 8.5rem; margin: 0 0 1.5rem 2rem; }
 .study-page .study-leads { font-size: .94rem; }
 .study-page .prose h2 { font-size: 1.55rem; letter-spacing: -.025em; line-height: 1.25; }
-.study-page #cite { padding: 2rem; border: 1px solid var(--border); border-radius: 10px; margin-top: 3rem; }
-.study-page #cite .cite-kicker { display: none; }
-.study-page #cite h2 { margin-top: 0; }
+.study-citation { margin-top: 1.5rem; border-top: 1px solid var(--border); }
+.study-citation summary { padding-block: 1rem; font-weight: 600; cursor: pointer; }
+.study-citation summary:hover, .study-citation summary::marker { color: var(--accent); }
+.study-citation #cite { padding: 1.25rem; border: 1px solid var(--border); border-radius: 10px; }
 
 /* Publications and events */
 .post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.75rem; }
@@ -396,7 +397,6 @@ button, a, .study, .post-preview :is(h2,h3) { transition: color var(--transition
   .study h3 .arrow { top: 1.25rem; right: .9rem; width: 16px; }
   .study p { font-size: .89rem; margin-top: .35rem; }
   .study-page .page-heading img { float: none; width: 6rem; margin: 0 0 1.25rem; }
-  .study-page #cite { padding: 1.25rem; }
   .hero-banner { width: 120%; max-width: none; margin: -.25rem 0 0; }
 }
 @media (max-width: 355px) {

@@ -5,8 +5,19 @@ permalink: /research/evaluation-prediction/
 order: 4
 research: true
 illustration: show-traces
+stylesheet: /assets/css/prediction.css
+# Table 1, full cohorts, half of the model–task scores observed.
+suites:
+  - name: Every Eval Ever
+    models: 45
+    baseline: "0.096"
+    ensemble: "0.069"
+  - name: HELM
+    models: 93
+    baseline: "0.105"
+    ensemble: "0.100"
 summary: Predict missing benchmark scores using responses from previous evaluations.
-description: Product Kernel Perspective Space (PKPS) helps researchers estimate how a model will perform on a benchmark, even when different models answered different questions.
+description: We predicted missing benchmark scores from earlier evaluations. Including models’ answers cut error by 28% on Every Eval Ever and 5% on HELM.
 resource_url: https://huggingface.co/spaces/evaleval/eee-score-prediction
 resource_label: Explore predictions
 paper_url: https://arxiv.org/abs/2611.03614
@@ -26,12 +37,4 @@ bibtex: |
   }
 ---
 
-## What can we learn from incomplete results?
-
-Running every model on every question is expensive. One team might test a model on a sample of math problems, while another uses a different sample. Methods that require identical questions discard much of the evidence those teams collected.
-
-## How PKPS works
-
-PKPS compares responses to similar questions. It uses those comparisons to place models with similar behavior near one another in a mathematical space. Researchers can then use the scores of nearby models to estimate missing results.
-
-In tests on two large benchmark suites, PKPS improved prediction accuracy over the baseline methods in the [paper]({{ page.paper_url }}). These estimates can help researchers decide which evaluations to run next. A predicted score still needs a direct evaluation to confirm it.
+{% include prediction-figure.html %}

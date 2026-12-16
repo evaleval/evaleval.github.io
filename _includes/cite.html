@@ -23,6 +23,7 @@
          style="background: var(--bg-subtle, #f5f4f1); border-top: 1px solid var(--border, #e8e6e1);">
   <div class="max-w-3xl mx-auto">
 
+    {% unless include.compact %}
     <div class="cite-kicker">Citation</div>
     <h2 class="font-bold mt-3 mb-4"
         style="font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.01em; color: var(--fg, #1a1916);">
@@ -33,6 +34,7 @@
       If {{ page.title }} informs your research, please cite the paper:
     </p>
 
+    {% endunless %}
     {%- comment -%}
       `paper_authors` carries its own terminal punctuation (author lists usually end
       in "et al."), so don't append a period here or it doubles up.

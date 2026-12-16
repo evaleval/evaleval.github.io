@@ -14,5 +14,10 @@ layout: default
     </div>
   </header>
   <div class="prose">{{ content }}</div>
-  {% include cite.html %}
+  {% if page.bibtex %}
+    <details class="study-citation">
+      <summary>Cite this work</summary>
+      {% include cite.html compact=true %}
+    </details>
+  {% endif %}
 </article>

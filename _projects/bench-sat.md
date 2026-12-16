@@ -7,7 +7,7 @@ research: true
 illustration: chasing-sota
 stylesheet: /assets/css/saturation.css
 summary: Find out when benchmarks stop distinguishing between the best-performing models.
-description: On 29 of the 60 benchmarks we studied, the top five models scored so close together that the tests struggled to tell them apart.
+description: A benchmark saturates when it can no longer reliably tell the top models apart. We found high saturation on 29 of 60 benchmarks.
 resource_url: https://github.com/evaleval/benchmark-saturation
 resource_label: Code and data
 paper_url: https://arxiv.org/abs/2602.16763
@@ -28,17 +28,3 @@ bibtex: |
 ---
 
 {% include saturation-figure.html %}
-
-## Can a benchmark saturate at 79%?
-
-On **LiveBench**, the five leading models scored around 79%. Just 1.09 percentage points separated first and fifth place. On **MATH-500**, the same gap was one point, but scores ranged from 98.2% to 99.2%. Both tests had trouble distinguishing the leaders, even though LiveBench still had plenty of room for improvement.
-
-We call this **benchmark saturation**. To measure it, we compare the gap between first and fifth place with the uncertainty in that gap. When the gap is small relative to the uncertainty, the saturation index approaches 1. We classify values of 0.70 or higher as high saturation.
-
-## What keeps a benchmark useful?
-
-Larger test sets tended to separate leading models more clearly. Older benchmarks tended to show more saturation, though the evidence for that trend was weak. Once we accounted for age, we found little evidence that keeping questions private or using open-ended tasks helped a benchmark stay useful longer.
-
-If you maintain a leaderboard, report uncertainty alongside scores. When the leading scores cluster within that uncertainty, consider expanding the test before treating a change in rank as evidence of progress.
-
-[Read the study overview]({% post_url 2026-06-30-saturation-blog %})
