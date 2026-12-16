@@ -7,7 +7,7 @@ research: true
 illustration: chasing-sota
 stylesheet: /assets/css/saturation.css
 summary: Find out when benchmarks stop distinguishing between the best-performing models.
-description: A benchmark saturates when it can no longer reliably tell the top models apart. We found high saturation on 29 of 60 benchmarks.
+description: A benchmark saturates when it can no longer reliably distinguish the leading models. Across 60 benchmarks, we compared the gap between first and fifth place with the uncertainty in that gap.
 resource_url: https://github.com/evaleval/benchmark-saturation
 resource_label: Code and data
 paper_url: https://arxiv.org/abs/2602.16763
@@ -28,3 +28,9 @@ bibtex: |
 ---
 
 {% include saturation-figure.html %}
+
+## Key findings
+
+- **29 of 60 benchmarks** showed high or very high saturation.
+- **Saturation can happen well below a perfect score.** On LiveBench, the top five models scored around 79%, with just 1.09 percentage points between first and fifth.
+- **Larger test sets** tended to separate leading models more clearly. We found little evidence that keeping questions private helped once we accounted for benchmark age.

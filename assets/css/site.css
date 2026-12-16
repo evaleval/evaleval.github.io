@@ -327,8 +327,20 @@ button, a, .study, .post-preview :is(h2,h3) { transition: color var(--transition
 .study-links .arrow, .study-page .action .arrow { rotate: -45deg; width: 16px; }
 .study-page .page-heading { margin-block: 2rem; }
 .study-page .page-heading img { float: right; width: 8.5rem; margin: 0 0 1.5rem 2rem; }
+.study-page .study-abstract, .study-page .prose h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  margin: 1.65rem 0 .55rem;
+  padding: 0;
+  border: 0;
+}
+.study-page .study-abstract + p { margin-top: 0; font-size: 1.05rem; text-wrap: pretty; }
+.study-page .prose ul { margin-block: .6rem 0; padding-left: 1.2rem; }
+.study-page .prose li { margin-block: .5rem; line-height: 1.6; }
+.study-page .prose li::marker { color: var(--accent); }
 .study-page .study-leads { font-size: .94rem; }
-.study-page .prose h2 { font-size: 1.55rem; letter-spacing: -.025em; line-height: 1.25; }
 .study-citation { margin-top: 1.5rem; border-top: 1px solid var(--border); }
 .study-citation summary { padding-block: 1rem; font-weight: 600; cursor: pointer; }
 .study-citation summary:hover, .study-citation summary::marker { color: var(--accent); }

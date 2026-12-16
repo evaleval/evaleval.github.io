@@ -17,7 +17,7 @@ suites:
     baseline: "0.105"
     ensemble: "0.100"
 summary: Predict missing benchmark scores using responses from previous evaluations.
-description: We predicted missing benchmark scores from earlier evaluations. Including models’ answers cut error by 28% on Every Eval Ever and 5% on HELM.
+description: Can we predict a model’s score on a benchmark it hasn’t taken? Our method, PKPS, compares how models answered similar questions in past evaluations, even when they saw different prompts.
 resource_url: https://huggingface.co/spaces/evaleval/eee-score-prediction
 resource_label: Explore predictions
 paper_url: https://arxiv.org/abs/2611.03614
@@ -38,3 +38,8 @@ bibtex: |
 ---
 
 {% include prediction-figure.html %}
+
+## Key findings
+
+- **Past answers improved predictions.** Adding them to a method that used scores alone reduced mean absolute error by **28% on Every Eval Ever** and **5% on HELM**.
+- **Fewer questions could be enough.** On Every Eval Ever, PKPS predicted full test scores more accurately from one answer per task than a simple average of eight answers.

@@ -6,6 +6,7 @@ layout: default
   <header class="page-heading">
     <img src="{{ '/assets/img/mascots/' | append: page.illustration | append: '.svg' | relative_url }}" alt="">
     <h1>{{ page.title }}</h1>
+    <h2 class="study-abstract">Abstract</h2>
     <p>{{ page.description }}</p>
     {% if page.team %}<p class="study-leads">Project leads · {{ page.team }}</p>{% endif %}
     <div class="actions">
