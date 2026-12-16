@@ -1,0 +1,50 @@
+{% comment %}
+  Figure 1, Akhtar et al. (2026). The CSV preserves the published index,
+  top-five score range and level from data/manual_annotation_data.csv.
+  Display names are abbreviated. Keep the rows sorted by decreasing index.
+{% endcomment %}
+{% assign scores = site.data.saturation %}
+<figure class="sat" aria-labelledby="sat-title">
+  <div class="sat-panel">
+    <div class="sat-heading">
+      <strong id="sat-title">Saturation index</strong>
+      <span>{{ scores.size }} benchmarks</span>
+    </div>
+    <div class="sat-plot" aria-hidden="true">
+      <div class="sat-band"></div>
+      {% assign ticks = '0.00,0.25,0.50,0.70,1.00' | split: ',' %}
+      {% for tick in ticks %}
+        <div class="sat-line{% if tick == '0.70' %} sat-cut{% endif %}" style="bottom: {{ tick | times: 100 }}%"><span>{{ tick }}</span></div>
+      {% endfor %}
+      <span class="sat-threshold">High saturation</span>
+      <div class="sat-dots">
+        {% for row in scores %}
+          <div class="sat-column" style="--y: {{ row.score | times: 100 }}%" data-level="{{ row.level }}" data-name="{{ row.name }}">
+            <span class="sat-point"></span>
+            {% case row.name %}
+              {% when 'LiveBench', 'MATH-500', 'TruthfulQA' %}<span class="sat-label">{{ row.name }}</span>
+              {% when 'Humanity’s Last Exam' %}<span class="sat-label above"><span>{{ row.name }}</span><abbr title="{{ row.name }}">HLE</abbr></span>
+              {% when 'LiveCodeBench' %}<span class="sat-label above">{{ row.name }}</span>
+            {% endcase %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="sat-detail" hidden>
+      <label>Benchmark
+        <select id="sat-choice">
+          {% for row in scores %}
+            <option value="{{ forloop.index0 }}" data-score="{{ row.score }}" data-gap="{{ row.gap }}" data-level="{{ row.level }}"{% if row.name == 'LiveBench' %} selected{% endif %}>{{ row.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <output for="sat-choice" aria-live="polite">
+        <span>Index <b class="sat-value"></b></span>
+        <span>Saturation <b class="sat-level"></b></span>
+        <span>1st–5th gap <b class="sat-gap"></b></span>
+      </output>
+    </div>
+  </div>
+  <figcaption>Each dot represents one benchmark, ordered from most to least saturated. <span class="sat-hint" hidden>Select a dot or choose a benchmark to see the score gap between the first and fifth models.</span> Adapted from <a href="https://arxiv.org/pdf/{{ page.paper_arxiv }}#page=5">Figure 1</a> using the <a href="{{ page.resource_url }}/blob/main/data/manual_annotation_data.csv">study data</a>.</figcaption>
+</figure>
+<script defer src="{{ '/assets/js/saturation.js' | relative_url }}"></script>

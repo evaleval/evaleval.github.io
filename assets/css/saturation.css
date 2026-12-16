@@ -1,0 +1,123 @@
+.sat {
+  --mono: 'IBM Plex Mono', monospace;
+  --wash: color-mix(in srgb, var(--blue) 8%, var(--surface));
+  margin: 0;
+  clear: both;
+}
+.sat-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.sat-heading, .sat-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 1.5rem;
+  gap: 1rem;
+}
+.sat-heading strong { font-size: 1.15rem; letter-spacing: -.025em; }
+.sat-heading span { color: var(--fg-subtle); font: .81rem var(--mono); }
+.sat-plot {
+  position: relative;
+  margin: .6rem 1.75rem 1.8rem 4rem;
+  height: clamp(14rem, 26vw, 18rem);
+  font: .78rem var(--mono);
+  color: var(--fg-muted);
+}
+.sat-line, .sat-cut, .sat-band, .sat-dots { position: absolute; inset-inline: 0; }
+.sat-line { border-top: 1px solid var(--border); }
+.sat-line span { position: absolute; right: calc(100% + .7rem); transform: translateY(-54%); }
+.sat-band { top: 0; height: 30%; background: var(--wash); }
+.sat-cut { color: var(--accent); border-top: 1px dashed; }
+.sat-threshold { position: absolute; right: .5rem; bottom: calc(70% + .45rem); color: var(--accent); }
+.sat-dots { inset-block: 0; display: flex; cursor: crosshair; }
+.sat-column { flex: 1; position: relative; --ink: var(--accent); }
+.sat-column[data-level="Very high"] { --ink: var(--accent-hover); }
+.sat-column[data-level="Moderate"] { --ink: var(--blue); }
+.sat-column[data-level="Low"] { --ink: #6396a7; }
+.sat-column[data-level="Very low"] { --ink: #86919f; }
+.sat-point, .sat-label { position: absolute; left: 50%; }
+.sat-point {
+  bottom: var(--y);
+  width: min(74%, .56rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, 50%);
+}
+.sat-column.selected .sat-point {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  z-index: 2;
+}
+.sat-label {
+  --anchor: 50%;
+  --offset: 2.55rem;
+  top: calc(100% - var(--y) + var(--offset));
+  white-space: nowrap;
+  transform: translateX(calc(-1 * var(--anchor)));
+  font: 500 .82rem Inter, sans-serif;
+  color: var(--fg);
+  background: var(--surface);
+  padding: .1rem .25rem;
+}
+.sat-label::before {
+  position: absolute;
+  content: "";
+  left: var(--anchor);
+  bottom: 100%;
+  height: calc(var(--offset) - .85rem);
+  border-left: 1px solid var(--fg-subtle);
+}
+.sat-label.above { top: auto; bottom: calc(var(--y) + var(--offset)); }
+.sat-label.above::before { bottom: auto; top: 100%; }
+.sat-label abbr { display: none; text-decoration: none; }
+[data-name="LiveBench"] .sat-label { --anchor: 15%; --offset: 1.8rem; background: var(--wash); }
+[data-name="MATH-500"] .sat-label { --offset: 4.6rem; }
+[data-name="LiveCodeBench"] .sat-label { --anchor: 20%; --offset: 2.2rem; background: var(--wash); }
+[data-name="TruthfulQA"] .sat-label { --anchor: 85%; }
+[data-name="Humanity’s Last Exam"] .sat-label { --anchor: 10%; --offset: 3.4rem; }
+.sat-detail {
+  border-top: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: .8rem;
+  line-height: 1.4;
+  padding-block: 1rem;
+}
+.sat-detail[hidden] { display: none; }
+.sat-detail select, .sat-detail b {
+  margin-top: .25rem;
+  display: block;
+  color: var(--fg);
+  font-size: .98rem;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.sat-detail select {
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: .35rem .5rem;
+  width: 100%;
+}
+.sat-detail output { display: flex; justify-content: space-between; width: 53%; gap: .6rem; }
+.sat figcaption { color: var(--fg-muted); font-size: .9rem; line-height: 1.6; margin-top: .8rem; }
+@media (max-width: 710px) {
+  .sat-heading, .sat-detail { padding: 1rem; }
+  .sat-heading strong { font-size: 1rem; }
+  .sat-heading span, .sat-plot { font-size: .69rem; }
+  .sat-plot { margin: .6rem 1rem 1.5rem 3rem; }
+  .sat-label { font-size: .72rem; }
+  [data-name="LiveBench"] .sat-label { --offset: 2.45rem; }
+  [data-name="MATH-500"] .sat-label { display: none; }
+  [data-name="LiveCodeBench"] .sat-label { --anchor: 10%; --offset: 1.9rem; }
+  [data-name="Humanity’s Last Exam"] .sat-label span { display: none; }
+  .sat-label abbr { display: inline; }
+  .sat-detail { flex-direction: column; align-items: stretch; }
+  .sat-detail output { width: 100%; }
+  .sat-detail select { font-size: 1rem; }
+}
