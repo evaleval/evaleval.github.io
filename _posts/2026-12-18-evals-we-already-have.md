@@ -22,13 +22,70 @@ description: "Every new model comes with a partial set of evaluations. A new pre
   margin: 2.25rem 0;
 }
 
-.eee-prediction-post .evaluation-figure img {
-  display: block;
+.eee-prediction-post .mae-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.eee-prediction-post .mae-table {
   width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: #fff;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.eee-prediction-post .mae-table th,
+.eee-prediction-post .mae-table td {
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.eee-prediction-post .mae-table th {
+  background: transparent;
+  font-weight: 500;
+}
+
+.eee-prediction-post .mae-table thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  vertical-align: bottom;
+}
+
+.eee-prediction-post .mae-table thead th:not(:first-child) {
+  text-align: right;
+}
+
+.eee-prediction-post .mae-table thead small {
+  display: block;
+  color: var(--fg-muted);
+  font-weight: 400;
+}
+
+.eee-prediction-post .mae-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.eee-prediction-post .mae-table .mae-group th {
+  padding-top: 0.8rem;
+  background: var(--bg-subtle);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.eee-prediction-post .mae-table .pkps th,
+.eee-prediction-post .mae-table .pkps td {
+  color: var(--accent);
+}
+
+.eee-prediction-post .mae-table tbody:last-child tr:last-child th,
+.eee-prediction-post .mae-table tbody:last-child tr:last-child td {
+  border-bottom: 0;
 }
 
 .eee-prediction-post .evaluation-figure iframe {
@@ -130,15 +187,43 @@ The paper uses two suites where every model has a score on every task, so that s
 The metric is mean absolute error (MAE) against the full-task score, averaged over tasks and 16 random seeds. Models from the same developer as the target can't be used as neighbors.
 
 <figure class="evaluation-figure">
-  <img src="{{ '/assets/img/blogs/pkps-paper-table1-mae.webp' | relative_url }}" alt="Bar chart titled 'How close did each method get to the full score?' showing mean absolute error, in points out of 100, on EEE (45 models, 16 tasks) and HELM (93 models, 18 tasks). With 1 question per task: sample score 22.4 and 29.2, IRT 15.7 and 34.8, DKPS 11.6 and 17.1, PKPS 7.0 and 13.7, PKPS plus sample score 6.8 and 12.6. With 8 questions per task: sample score 8.1 and 9.2, IRT 13.9 and 34.3, DKPS 7.8 and 11.1, PKPS 6.0 and 10.9, PKPS plus sample score 5.0 and 7.3. For missing scores: LRMC 9.6 and 10.5, PKPS 7.0 and 10.4, PKPS plus LRMC 6.9 and 10.0." loading="lazy">
-  <figcaption>Adapted from Table 1 of the <a href="https://arxiv.org/abs/2611.03614">paper</a>, which also includes completion with less data. Methods that use PKPS are in blue, and "+" is a weighted combination. On HELM, IRT excludes the WMT-14 tasks.</figcaption>
+<div class="mae-table-wrap">
+<table class="mae-table">
+  <thead>
+    <tr><th scope="col">Method</th><th scope="col">EEE <small>45 models, 16 tasks</small></th><th scope="col">HELM <small>93 models, 18 tasks</small></th></tr>
+  </thead>
+  <tbody>
+    <tr class="mae-group"><th scope="rowgroup" colspan="3">1 question per task</th></tr>
+    <tr><th scope="row">Sample score</th><td>22.4</td><td>29.2</td></tr>
+    <tr><th scope="row">IRT</th><td>15.7</td><td>34.8</td></tr>
+    <tr><th scope="row">DKPS</th><td>11.6</td><td>17.1</td></tr>
+    <tr class="pkps"><th scope="row">PKPS</th><td>7.0</td><td>13.7</td></tr>
+    <tr class="pkps"><th scope="row">PKPS + sample score</th><td><strong>6.8</strong></td><td><strong>12.6</strong></td></tr>
+  </tbody>
+  <tbody>
+    <tr class="mae-group"><th scope="rowgroup" colspan="3">8 questions per task</th></tr>
+    <tr><th scope="row">Sample score</th><td>8.1</td><td>9.2</td></tr>
+    <tr><th scope="row">IRT</th><td>13.9</td><td>34.3</td></tr>
+    <tr><th scope="row">DKPS</th><td>7.8</td><td>11.1</td></tr>
+    <tr class="pkps"><th scope="row">PKPS</th><td>6.0</td><td>10.9</td></tr>
+    <tr class="pkps"><th scope="row">PKPS + sample score</th><td><strong>5.0</strong></td><td><strong>7.3</strong></td></tr>
+  </tbody>
+  <tbody>
+    <tr class="mae-group"><th scope="rowgroup" colspan="3">Missing scores</th></tr>
+    <tr><th scope="row">LRMC</th><td>9.6</td><td>10.5</td></tr>
+    <tr class="pkps"><th scope="row">PKPS</th><td>7.0</td><td>10.4</td></tr>
+    <tr class="pkps"><th scope="row">PKPS + LRMC</th><td><strong>6.9</strong></td><td><strong>10.0</strong></td></tr>
+  </tbody>
+</table>
+</div>
+  <figcaption>Mean absolute error, in points out of 100 (lower is better). Adapted from Table 1 of the <a href="https://arxiv.org/abs/2611.03614">paper</a>, which also includes completion with less data. Methods that use PKPS are in blue, "+" is a weighted combination (the paper's "Ensemble"), and the lowest error in each column is in bold. On HELM, IRT excludes the WMT-14 tasks.</figcaption>
 </figure>
 
 With one question per task, PKPS cuts the error of the sample score by more than half on both suites. On EEE, it's even more accurate than the sample score with eight questions (7.0 vs. 8.1). On HELM, the sample score is better at eight questions (9.2 vs. 10.9). PKPS also has lower error than DKPS and IRT throughout, although DKPS is close on HELM with eight questions. IRT has a hard time here because the models don't share a common set of questions. For missing scores, PKPS is better than LRMC on EEE (7.0 vs. 9.6), but the two are about the same on HELM (10.4 vs. 10.5). Combining PKPS with the baseline gives the lowest error in every panel.
 
 ## The EEE Score Prediction Space
 
-The new [EEE Score Prediction Space](https://huggingface.co/spaces/evaleval/eee-score-prediction) predicts scores that are missing from the EEE repository. Only 148 of its 10,450 models have saved answers, so most predictions rely on scores alone. In the paper, LRMC first subtracts each model's average and each benchmark's average, then fits a low-rank model to what remains. The EEE Score Prediction Space instead fits a model similar to the 2PL model from IRT to estimate a latent ability term, which gives one ability parameter per model and an intercept and discrimination slope per benchmark. LRMC then fits what the ability term misses. If a model has saved answers, the Space can add [a version of PKPS](https://huggingface.co/spaces/evaleval/eee-score-prediction/blob/main/README.md) that also considers whether each answer was correct.
+The new [EEE Score Prediction Space](https://huggingface.co/spaces/evaleval/eee-score-prediction) predicts scores that are missing from the EEE repository. Only 148 of its 10,450 models have saved answers, so most predictions rely on scores alone.[^scores-update] In the paper, LRMC first subtracts each model's average and each benchmark's average, then fits a low-rank model to what remains. The EEE Score Prediction Space instead fits a model similar to the 2PL model from IRT to estimate a latent ability term, which gives one ability parameter per model and an intercept and discrimination slope per benchmark. LRMC then fits what the ability term misses. If a model has saved answers, the Space can add [a version of PKPS](https://huggingface.co/spaces/evaleval/eee-score-prediction/blob/main/README.md) that also considers whether each answer was correct.
 
 <!-- TODO (embed pending): candidate Space views are #embed=map (map and score gaps together), or #embed=behavior and #embed=distance separately. See the "Embedding a figure" section of the Space README. -->
 <figure class="evaluation-figure evaluation-figure--map">
@@ -146,11 +231,11 @@ The new [EEE Score Prediction Space](https://huggingface.co/spaces/evaleval/eee-
   <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each dot is a model with saved answers, placed so that models that answer alike sit close together, and colored by the suite of benchmarks its answers come from. Hover over a dot, search for a model, or click a group to filter. Below the map, pairs of models scored on the same task are grouped by PKPS distance (measured in the full embedding, not on the map), with their average score gap in standard deviations.</figcaption>
 </figure>
 
-The Space uses five-fold cross-validation, holding out all of a model's scores on a benchmark together. On benchmarks scored 0 to 100, the MAE is 9.3 points, compared to 13.3 for predicting the benchmark average. Most of that improvement comes from the ability term, which has an MAE of 9.4 on its own.[^scores-update]
+The Space uses five-fold cross-validation, holding out all of a model's scores on a benchmark together. Its predictions have lower error than three alternatives: guessing the benchmark average, using the ability term on its own, and PKPS as formulated in the paper. Most of the improvement over the benchmark average comes from the ability term.
 
 <figure class="evaluation-figure evaluation-figure--comparison">
   <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=comparison" loading="lazy" title="Mean prediction error, live from the EEE Score Prediction Space"></iframe>
-  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. "Our method" is the Space's default, "Ability only" is the ability term on its own, and "PKPS" follows the paper's formulation. "Our method" and "PKPS" use only scores for models without saved answers. The chart updates daily, so its numbers can differ from those in the text.</figcaption>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. "Our method" is the Space's default, "Ability only" is the ability term on its own, and "PKPS" follows the paper's formulation. "Our method" and "PKPS" use only scores for models without saved answers.</figcaption>
 </figure>
 
 <!-- TODO (embed pending): candidate Space view is #embed=bench-error (add &reference=mean to compare with the benchmark average). -->
@@ -175,7 +260,7 @@ On the first leaderboard, one of the models was missing. Compare its prediction 
   <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each row is a model. A blue dot with a shaded band is a predicted score and its 90% interval; models with a recorded score show that score instead. Click a predicted row to see what went into the prediction, or pick another benchmark.</figcaption>
 </figure>
 
-So is a prediction as good as a second measured score? Not quite. The Space doesn't report this, so we checked it ourselves on its data from November 30, 2026. On the 2,439 two-source cases where the Space has held-out predictions for both scores, the sources differed by 4.6 points on average (median 1.9), and the predictions missed by 6.2 (median 3.9). That holds when each benchmark is left out in turn, but not on every benchmark. If you can find another source for a score, use it first.
+So is a prediction as good as a second measured score? Not quite. The Space doesn't report this, so we checked it ourselves on its data from December 2, 2026. On the 2,439 two-source cases where the Space has held-out predictions for both scores, the sources differed by 4.6 points on average (median 1.9), and the predictions missed by 6.2 (median 3.9). That holds when each benchmark is left out in turn, but not on every benchmark. If you can find another source for a score, use it first.
 
 To conclude, let's return to one number from earlier: 148. Most of the uploads to EEE don't include the saved answers. Saved answers can tell us things that scores alone can't, but for most models we don't have them. Someone has already paid to run these evals. If you have the questions, answers, and settings behind a score, [EEE](https://huggingface.co/datasets/evaleval/EEE_datastore) is a good place to share them.
 
@@ -186,7 +271,7 @@ To conclude, let's return to one number from earlier: 148. Most of the uploads t
 - [Method code](https://github.com/hhelm10/dkps/tree/pkps) and [Space implementation](https://huggingface.co/spaces/evaleval/eee-score-prediction/tree/main)
 - [Every Eval Ever datastore](https://huggingface.co/datasets/evaleval/EEE_datastore)
 
-[^scores-update]: Scores update daily, so these were current as of December 2, 2026.
+[^scores-update]: The Space updates daily. The numbers from the Space in this post were current as of December 2, 2026.
 
 <div class="citation-block">
 <span class="citation-label">BibTeX Citation · Blog Post</span>
