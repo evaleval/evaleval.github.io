@@ -4,7 +4,7 @@ title: "What Can We Learn from the Evals We Already Have?"
 date: 2026-12-18
 published: false
 category: Research
-# TODO: add a banner image (.webp under assets/img/blogs/) and set `image:` before publishing.
+image: "/assets/img/blogs/eee-score-prediction-banner.webp"
 authors:
   - name: "John Lalor"
 tags:
