@@ -7,7 +7,6 @@ category: Research
 # TODO: add a banner image (.webp under assets/img/blogs/) and set `image:` before publishing.
 authors:
   - name: "John Lalor"
-  - name: "[Authors]"
 tags:
   - "benchmarks"
   - "score prediction"
@@ -99,23 +98,17 @@ description: "Every new model comes with a partial set of evaluations. A new pre
 /* Starting heights from the Space's own view list; the script below resizes
    each frame to the height the Space reports. */
 .eee-prediction-post .evaluation-figure--comparison iframe { height: 420px; }
+.eee-prediction-post .evaluation-figure--map iframe,
+.eee-prediction-post .evaluation-figure--bench-error iframe { height: 760px; }
+/* The leaderboard lists dozens of models; keep the frame short and let the
+   list scroll inside it. */
+.eee-prediction-post .evaluation-figure--leaderboard iframe { height: 760px; max-height: 760px; }
 
 .eee-prediction-post .evaluation-figure figcaption {
   margin-top: 0.8rem;
   color: var(--fg-muted);
   font-size: 0.9rem;
   line-height: 1.6;
-}
-
-/* TODO: replace each placeholder with an iframe like the comparison figure's once the embeds are ready; the script below sizes and themes any Space iframe. */
-.eee-prediction-post .embed-placeholder {
-  padding: 3rem 1.5rem;
-  border: 2px dashed var(--border-strong);
-  border-radius: 4px;
-  background: var(--bg-subtle);
-  color: var(--fg-muted);
-  text-align: center;
-  font-size: 0.9rem;
 }
 </style>
 
@@ -223,11 +216,10 @@ With one question per task, PKPS cuts the error of the sample score by more than
 
 ## The EEE Score Prediction Space
 
-The new [EEE Score Prediction Space](https://huggingface.co/spaces/evaleval/eee-score-prediction) predicts scores that are missing from the EEE repository. Only 148 of its 10,450 models have saved answers, so most predictions rely on scores alone.[^scores-update] In the paper, LRMC first subtracts each model's average and each benchmark's average, then fits a low-rank model to what remains. The EEE Score Prediction Space instead fits a model similar to the 2PL model from IRT to estimate a latent ability term, which gives one ability parameter per model and an intercept and discrimination slope per benchmark. LRMC then fits what the ability term misses. If a model has saved answers, the Space can add [a version of PKPS](https://huggingface.co/spaces/evaleval/eee-score-prediction/blob/main/README.md) that also considers whether each answer was correct.
+The new [EEE Score Prediction Space](https://huggingface.co/spaces/evaleval/eee-score-prediction) predicts scores that are missing from the EEE repository. At the time of this writing, only about 150 of its more than 10,000 models (under 2%) have saved answers, so most predictions rely on scores alone.[^scores-update] In the paper, LRMC first subtracts each model's average and each benchmark's average, then fits a low-rank model to what remains. The EEE Score Prediction Space instead fits a model similar to the 2PL model from IRT to estimate a latent ability term, which gives one ability parameter per model and an intercept and discrimination slope per benchmark. LRMC then fits what the ability term misses. If a model has saved answers, the Space can add [a version of PKPS](https://huggingface.co/spaces/evaleval/eee-score-prediction/blob/main/README.md) that also considers whether each answer was correct.
 
-<!-- TODO (embed pending): candidate Space views are #embed=map (map and score gaps together), or #embed=behavior and #embed=distance separately. See the "Embedding a figure" section of the Space README. -->
 <figure class="evaluation-figure evaluation-figure--map">
-  <div class="embed-placeholder">Embed pending: model map and distance chart, live from the EEE Score Prediction Space</div>
+  <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=map" loading="lazy" title="Behavioral map and score gaps, live from the EEE Score Prediction Space"></iframe>
   <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each dot is a model with saved answers, placed so that models that answer alike sit close together, and colored by the suite of benchmarks its answers come from. Hover over a dot, search for a model, or click a group to filter. Below the map, pairs of models scored on the same task are grouped by PKPS distance (measured in the full embedding, not on the map), with their average score gap in standard deviations.</figcaption>
 </figure>
 
@@ -238,15 +230,14 @@ The Space uses five-fold cross-validation, holding out all of a model's scores o
   <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. "Our method" is the Space's default, "Ability only" is the ability term on its own, and "PKPS" follows the paper's formulation. "Our method" and "PKPS" use only scores for models without saved answers.</figcaption>
 </figure>
 
-<!-- TODO (embed pending): candidate Space view is #embed=bench-error (add &reference=mean to compare with the benchmark average). -->
 <figure class="evaluation-figure evaluation-figure--bench-error">
-  <div class="embed-placeholder">Embed pending: prediction error by benchmark, live from the EEE Score Prediction Space</div>
+  <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=bench-error&amp;reference=mean" loading="lazy" title="Prediction error by benchmark, live from the EEE Score Prediction Space"></iframe>
   <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each row is a benchmark. The gray dot is the error from guessing the benchmark average, and the blue dot is the Space's error on hidden scores. Errors are in standard deviations of each benchmark's metric, so benchmarks on different scales can share an axis; hover over a row to see the error in points on 0-100 benchmarks. Use the menu to re-sort, or click a row to open that benchmark.</figcaption>
 </figure>
 
 Each prediction has a 90% interval. About 90% of held-out scores fell inside, but the intervals are wide (about 18 points in either direction on a typical benchmark). Three other limitations:
 
-- Accuracy varies by benchmark, so look yours up first in the chart above. For 22 of the 283 validated benchmarks, predictions were no better than the benchmark average.
+- Accuracy varies by benchmark, so look yours up first in the chart above. On a small share of benchmarks, predictions were no better than the benchmark average.
 - The strongest models can be underestimated. In a scores-only test that held out the top fifth of models on each of 294 benchmarks, predictions were about 13 points too low on average.
 - Sources disagree, and a prediction is for one source. When two sources report the same model on the same benchmark, split, and metric, they differ by more than 5 points in 29% of cases (2,477 in all).
 
@@ -254,15 +245,14 @@ Each prediction has a 90% interval. About 90% of held-out scores fell inside, bu
 
 On the first leaderboard, one of the models was missing. Compare its prediction interval to the other model's score on the same benchmark. If that score falls inside the interval, you probably need to run your own eval. If it falls well outside, you have a good idea of which model to test first. The chart below lets you try this on a real benchmark. On the second leaderboard, the benchmark wasn't quite your task, and a prediction won't fix that. On the third, one of the models was an older version. The Space lists versions separately, so check for a prediction for the newer one. Prediction alone might not be enough to choose a model, but it can be useful for deciding what to test next.
 
-<!-- TODO (embed pending): candidate Space view is #embed=leaderboard; choose the benchmark in the Space's Results tab, then use its Embed button to copy the URL. -->
 <figure class="evaluation-figure evaluation-figure--leaderboard">
-  <div class="embed-placeholder">Embed pending: benchmark leaderboard, live from the EEE Score Prediction Space</div>
-  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each row is a model. A blue dot with a shaded band is a predicted score and its 90% interval; models with a recorded score show that score instead. Click a predicted row to see what went into the prediction, or pick another benchmark.</figcaption>
+  <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=leaderboard&amp;bench=mmlu-pro" loading="lazy" title="Measured and predicted scores, live from the EEE Score Prediction Space"></iframe>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. Each row is a model. An open blue circle with a shaded band is a predicted score and its 90% interval; models with a recorded score show that score instead. Click a predicted row to see what went into the prediction, or pick another benchmark.</figcaption>
 </figure>
 
 So is a prediction as good as a second measured score? Not quite. The Space doesn't report this, so we checked it ourselves on its data from December 2, 2026. On the 2,439 two-source cases where the Space has held-out predictions for both scores, the sources differed by 4.6 points on average (median 1.9), and the predictions missed by 6.2 (median 3.9). That holds when each benchmark is left out in turn, but not on every benchmark. If you can find another source for a score, use it first.
 
-To conclude, let's return to one number from earlier: 148. Most of the uploads to EEE don't include the saved answers. Saved answers can tell us things that scores alone can't, but for most models we don't have them. Someone has already paid to run these evals. If you have the questions, answers, and settings behind a score, [EEE](https://huggingface.co/datasets/evaleval/EEE_datastore) is a good place to share them.
+To conclude, let's return to that 2% number. Most of the uploads to EEE don't include the saved answers. Saved answers can tell us things that scores alone can't, but for most models we don't have them. Someone has already paid to run these evals. If you have the questions, answers, and settings behind a score, [EEE](https://huggingface.co/datasets/evaleval/EEE_datastore) is a good place to share them.
 
 ## Explore the work
 
@@ -271,12 +261,12 @@ To conclude, let's return to one number from earlier: 148. Most of the uploads t
 - [Method code](https://github.com/hhelm10/dkps/tree/pkps) and [Space implementation](https://huggingface.co/spaces/evaleval/eee-score-prediction/tree/main)
 - [Every Eval Ever datastore](https://huggingface.co/datasets/evaleval/EEE_datastore)
 
-[^scores-update]: The Space updates daily. The numbers from the Space in this post were current as of December 2, 2026.
+[^scores-update]: The Space updates daily. The numbers from the Space in this post's text were current as of December 2, 2026. The embedded charts are live and will show newer numbers.
 
 <div class="citation-block">
 <span class="citation-label">BibTeX Citation · Blog Post</span>
 <pre><code>{% raw %}@misc{lalor2026evalswealreadyhave,
-  author       = {Lalor, John and [Authors]},
+  author       = {Lalor, John},
   title        = {What Can We Learn from the Evals We Already Have?},
   year         = {2026},
   month        = dec,
