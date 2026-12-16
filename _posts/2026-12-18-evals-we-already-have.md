@@ -31,6 +31,18 @@ description: "Every new model comes with a partial set of evaluations. A new pre
   background: #fff;
 }
 
+.eee-prediction-post .evaluation-figure iframe {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+}
+
+/* Starting heights from the Space's own view list; the script below resizes
+   each frame to the height the Space reports. */
+.eee-prediction-post .evaluation-figure--comparison iframe { height: 420px; }
+
 .eee-prediction-post .evaluation-figure figcaption {
   margin-top: 0.8rem;
   color: var(--fg-muted);
@@ -38,7 +50,7 @@ description: "Every new model comes with a partial set of evaluations. A new pre
   line-height: 1.6;
 }
 
-/* TODO: replace each placeholder with the live iframe once the embeds are ready. */
+/* TODO: replace each placeholder with an iframe like the comparison figure's once the embeds are ready; the script below sizes and themes any Space iframe. */
 .eee-prediction-post .embed-placeholder {
   padding: 3rem 1.5rem;
   border: 2px dashed var(--border-strong);
@@ -49,6 +61,46 @@ description: "Every new model comes with a partial set of evaluations. A new pre
   font-size: 0.9rem;
 }
 </style>
+
+<script>
+// Fit and theme the EEE Score Prediction Space embeds. The Space reports its
+// height in an `eee-embed-height` message and reads `theme` from its URL hash
+// when it loads.
+(function () {
+  var SPACE = "https://evaleval-eee-score-prediction.static.hf.space";
+  function spaceFrames() {
+    return Array.prototype.filter.call(document.querySelectorAll("iframe[src]"), function (frame) {
+      return frame.src.indexOf(SPACE + "/") === 0;
+    });
+  }
+  window.addEventListener("message", function (event) {
+    if (event.origin !== SPACE || !event.data || event.data.type !== "eee-embed-height") return;
+    var height = Number(event.data.height);
+    if (!isFinite(height)) return;
+    spaceFrames().forEach(function (frame) {
+      if (frame.contentWindow === event.source) {
+        frame.style.height = Math.min(Math.max(height, 200), 2400) + "px";
+      }
+    });
+  });
+  function syncTheme() {
+    var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    spaceFrames().forEach(function (frame) {
+      var url = new URL(frame.src);
+      var params = new URLSearchParams(url.hash.slice(1));
+      if (params.get("theme") === theme) return;
+      params.set("theme", theme);
+      url.hash = params.toString();
+      // Changing only the hash does not reload a frame, so swap in a new one.
+      var fresh = frame.cloneNode(false);
+      fresh.src = url.toString();
+      frame.replaceWith(fresh);
+    });
+  }
+  document.addEventListener("DOMContentLoaded", syncTheme);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
 
 Let's say that you want to compare two language models for a project. You find a relevant benchmark and pull up the leaderboard, but only one of your models is there. A second leaderboard has both models, but it doesn't quite measure the task that you have in mind. A third matches your task and has both models, but one of them is an older version. How do you choose a model when each leaderboard only gives you part of the picture?
 
@@ -96,9 +148,9 @@ The new [EEE Score Prediction Space](https://huggingface.co/spaces/evaleval/eee-
 
 The Space uses five-fold cross-validation, holding out all of a model's scores on a benchmark together. On benchmarks scored 0 to 100, the MAE is 9.3 points, compared to 13.3 for predicting the benchmark average. Most of that improvement comes from the ability term, which has an MAE of 9.4 on its own.[^scores-update]
 
-<figure class="evaluation-figure">
-  <img src="{{ '/assets/img/blogs/eee-score-prediction-space-mae.webp' | relative_url }}" alt="Card titled 'Prediction error on hidden real scores', average error in points on a 0 to 100 scale, lower is better. Guessing the benchmark average: 13.3 points. PKPS: 10.1 points. Our method: 9.3 points, a 30% lower error than the average. Our method combines overall model ability, BenchPress-style score patterns (LRMC), and PKPS answer similarity. The 90% range hits the real score 90.1% of the time, across 161,586 hidden scores tested." loading="lazy">
-  <figcaption>Screenshot from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>, December 2, 2026. "Our method" is the Space's default, and "PKPS" follows the paper's formulation. Both use only scores for models without saved answers.</figcaption>
+<figure class="evaluation-figure evaluation-figure--comparison">
+  <iframe src="https://evaleval-eee-score-prediction.static.hf.space/#embed=comparison" loading="lazy" title="Mean prediction error, live from the EEE Score Prediction Space"></iframe>
+  <figcaption>Live from the <a href="https://huggingface.co/spaces/evaleval/eee-score-prediction">EEE Score Prediction Space</a>. "Our method" is the Space's default, "Ability only" is the ability term on its own, and "PKPS" follows the paper's formulation. "Our method" and "PKPS" use only scores for models without saved answers. The chart updates daily, so its numbers can differ from those in the text.</figcaption>
 </figure>
 
 <!-- TODO (embed pending): candidate Space view is #embed=bench-error (add &reference=mean to compare with the benchmark average). -->
@@ -134,7 +186,7 @@ To conclude, let's return to one number from earlier: 148. Most of the uploads t
 - [Method code](https://github.com/hhelm10/dkps/tree/pkps) and [Space implementation](https://huggingface.co/spaces/evaleval/eee-score-prediction/tree/main)
 - [Every Eval Ever datastore](https://huggingface.co/datasets/evaleval/EEE_datastore)
 
-[^scores-update]: Scores update daily, so these were current as of November 30, 2026.
+[^scores-update]: Scores update daily, so these were current as of December 2, 2026.
 
 <div class="citation-block">
 <span class="citation-label">BibTeX Citation · Blog Post</span>
