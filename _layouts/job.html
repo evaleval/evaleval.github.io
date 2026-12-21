@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include head.html %}
+<body>
+  {% include navigation.html %}
+
+  {% capture share_title %}{{ page.title }} | EvalEval Coalition{% endcapture %}
+  {% assign share_title_enc = share_title | url_encode | replace: '+', '%20' %}
+  {% assign share_url_enc = page.url | absolute_url | url_encode | replace: '+', '%20' %}
+
+  <main class="page-content">
+    <div class="wrap">
+      <div class="mb-6">
+        <a href="{{ '/jobs/' | relative_url }}" class="back-link">
+          {% include arrow.html %}
+          <span>All Open Roles</span>
+        </a>
+      </div>
+
+      <header class="job-header">
+        <div class="mono text-xs tracking-widest uppercase mb-3" style="color: var(--fg-subtle);">
+          Open Role · EvalEval Coalition
+        </div>
+        <h1>{{ page.title }}</h1>
+        {% if page.subtitle %}
+        <p class="job-subtitle">{{ page.subtitle }}</p>
+        {% endif %}
+
+        <div class="job-meta-pills">
+          {% if page.employment %}<span>{{ page.employment }}</span>{% endif %}
+          {% if page.funding %}<span>{{ page.funding }}</span>{% endif %}
+          {% if page.location_short %}<span>{{ page.location_short }}</span>{% endif %}
+          {% if page.compensation %}<span>{{ page.compensation }}</span>{% endif %}
+        </div>
+
+        <div class="actions">
+          <a href="{{ page.apply_url }}" target="_blank" rel="noopener noreferrer" class="action apply-cta">
+            <span>Apply via Form</span>
+            {% include arrow.html %}
+          </a>
+          <a href="#how-to-apply" class="action">
+            <span>How to Apply</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="job-layout">
+        <article class="job-body prose">
+          {{ content }}
+        </article>
+
+        <aside class="job-sidebar" aria-label="Role summary and sharing">
+          <div class="job-card">
+            <h2 class="job-card-heading">Role Snapshot</h2>
+            <dl class="job-facts">
+              {% if page.employment %}
+              <div>
+                <dt>Commitment</dt>
+                <dd>{{ page.employment }}</dd>
+              </div>
+              {% endif %}
+              {% if page.location_short %}
+              <div>
+                <dt>Location</dt>
+                <dd>{{ page.location_short }}</dd>
+              </div>
+              {% endif %}
+              {% if page.compensation %}
+              <div>
+                <dt>Compensation</dt>
+                <dd>{{ page.compensation }}</dd>
+              </div>
+              {% endif %}
+              {% if page.funding %}
+              <div>
+                <dt>Funding</dt>
+                <dd>{{ page.funding }}</dd>
+              </div>
+              {% endif %}
+              {% if page.start_date %}
+              <div>
+                <dt>Start Date</dt>
+                <dd>{{ page.start_date }}</dd>
+              </div>
+              {% endif %}
+              {% if page.review_date %}
+              <div>
+                <dt>First Review Batch</dt>
+                <dd>{{ page.review_date }}</dd>
+              </div>
+              {% endif %}
+            </dl>
+            <a href="{{ page.apply_url }}" target="_blank" rel="noopener noreferrer" class="action apply-cta w-full mt-5">
+              <span>Apply via Form</span>
+              {% include arrow.html %}
+            </a>
+          </div>
+
+          <div class="job-card">
+            <h2 class="job-card-heading">Share This Role</h2>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://x.com/intent/tweet?url={{ share_url_enc }}&amp;text={{ share_title_enc }}"
+                 class="job-share-btn"
+                 target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                <i class="fa-brands fa-x-twitter text-xs" aria-hidden="true"></i>
+              </a>
+              <a href="https://bsky.app/compose/post?text={{ share_title_enc }}%20{{ share_url_enc }}"
+                 class="job-share-btn"
+                 target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky">
+                <i class="fa-brands fa-bluesky text-xs" aria-hidden="true"></i>
+              </a>
+              <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url_enc }}"
+                 class="job-share-btn"
+                 target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                <i class="fab fa-linkedin-in text-xs" aria-hidden="true"></i>
+              </a>
+              <a href="mailto:?subject={{ share_title_enc }}&amp;body={{ share_url_enc }}"
+                 class="job-share-btn"
+                 aria-label="Share by email">
+                <i class="fas fa-envelope text-xs" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  {% include footer.html %}
+  {% include script.html %}
+</body>
+</html>
