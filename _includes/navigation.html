@@ -21,6 +21,7 @@
       </div>
       <a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' %} aria-current="true"{% endif %}>Blog</a>
       <a href="{{ '/events/' | relative_url }}"{% if page.url == '/events/' or page.layout == 'event' %} aria-current="true"{% endif %}>Events</a>
+      <a href="{{ '/jobs/' | relative_url }}"{% if page.url == '/jobs/' %} aria-current="page"{% elsif page.url contains '/jobs/' or page.layout == 'job' %} aria-current="true"{% endif %}>Jobs</a>
     </nav>
     <button type="button" id="theme-toggle" class="icon-button" aria-label="Toggle dark mode">
       <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
