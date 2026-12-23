@@ -6,9 +6,8 @@ wide: true
 title_spaced: true
 category: Events
 image: "/assets/img/blogs/embedded-evaluators-microconference-2026-img.png"
-thumbnail_contain: true
-thumbnail_bg: "radial-gradient(circle at 0% 0%, #1a1b31, transparent 45%), radial-gradient(circle at 100% 100%, #0a1f3a, transparent 45%), #0b121e"
-thumbnail_zoom: 1.15
+image_contain: true
+thumbnail_bg: "#94d3f5"
 authors:
   - name: "Ichhya Pant"
   - name: "Jennifer Mickel"
@@ -42,14 +41,8 @@ description: "Findings and recommendations from EvalEval's first microconference
 <div class="embedded-eval-post" markdown="1">
 
 <style>
-/* Page-level override of the post hero. The banner is a wide 2320x733 strip, so
-   the layout's 24rem band makes object-cover scale it up until the logos are
-   cropped off the sides. A shorter band keeps width as the limiting dimension,
-   which shrinks the banner and trims only empty gradient above and below it.
-   Below 768px the layout already shows the whole image, so this leaves it be. */
-@media (min-width: 768px) {
-  .blog-image-matte img { height: 18rem; }
-}
+/* Extend the artwork's background across the full banner on wide screens. */
+.blog-image-matte img { background-color: {{ page.thumbnail_bg }}; }
 
 .embedded-eval-post {
   /* One colour per timeline category, defined for both themes so the legend
